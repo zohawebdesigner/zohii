@@ -127,23 +127,22 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 .mem p{font-size:17px;font-weight:200;line-height:1.55;color:var(--mut)}
 @media(max-width:768px){.team-grid{grid-template-columns:1fr}}
 
-/* values – zoom-pinned horizontal scroll feel */
+/* values – horizontal scroll (ScrollTrigger owns the pin; no CSS sticky conflict) */
 .vals-section{position:relative}
-.vals-pin{height:400vh}
-.vals-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.vals-stage{overflow:hidden;display:flex;align-items:center;height:100vh}
 .vals-track{display:flex;gap:24px;width:max-content;padding:0 clamp(16px,2.5vw,36px)}
 .val-card{flex:0 0 clamp(300px,36vw,480px);background:var(--card);border:1px solid var(--line);border-radius:36px;padding:clamp(32px,4vw,52px);display:flex;flex-direction:column;gap:14px}
 .val-num{font-size:clamp(56px,8vw,100px);font-weight:700;letter-spacing:-.05em;line-height:1;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .val-card h3{font-size:clamp(22px,2.4vw,32px);font-weight:500;letter-spacing:-.02em;margin:0}
 .val-card p{font-size:clamp(15px,1.4vw,18px);font-weight:200;line-height:1.6;color:var(--mut);margin:0}
-@media(max-width:768px){.vals-pin{height:auto}.vals-sticky{position:static;height:auto;overflow:visible}.vals-track{flex-direction:column;width:100%;padding:0;gap:16px}.val-card{flex:none;max-width:none}}
+@media(max-width:768px){.vals-stage{height:auto;overflow:visible}.vals-track{flex-direction:column;width:100%;padding:0;gap:16px}.val-card{flex:none;max-width:none}}
 
-/* manifesto zoomed pinned */
-.mani-pin{height:300vh;position:relative}
-.mani-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+/* manifesto pinned word reveal (ScrollTrigger owns the pin; no CSS sticky conflict) */
+.mani-stage{overflow:hidden}
+.mani-inner{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:clamp(64px,10vw,130px) 0}
 .mani-text{font-size:clamp(32px,5.5vw,80px);font-weight:300;line-height:1.15;letter-spacing:-.04em;max-width:min(1100px,90vw);text-align:center}
-.mani-text span{opacity:.1;display:inline-block;margin-right:.22em}
-@media(max-width:768px){.mani-pin{height:auto}.mani-sticky{position:static;height:auto;padding:clamp(64px,10vw,130px) 0}.mani-text{font-size:clamp(24px,6vw,48px)}}
+.mani-text .w{opacity:.08;display:inline;margin-right:.22em}
+@media(max-width:768px){.mani-text{font-size:clamp(24px,6vw,48px)}}
 </style>
 </head>
 <body>
@@ -263,9 +262,8 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 
 <!-- ─── VALUES — Horizontal pinned scroll ─── -->
 <div class="vals-section">
-  <div class="vals-pin" id="valsPin">
-    <div class="vals-sticky">
-      <div class="vals-track" id="valsTrack">
+  <div class="vals-stage" id="valsStage">
+    <div class="vals-track" id="valsTrack">
         <div class="val-card">
           <div class="val-num">01</div>
           <h3>Results over aesthetics</h3>
@@ -297,10 +295,10 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 </div>
 
 <!-- ─── MANIFESTO — pinned word reveal ─── -->
-<div class="mani-pin" id="maniPin">
-  <div class="mani-sticky">
+<div class="mani-stage" id="maniStage">
+  <div class="mani-inner" id="maniInner">
     <div class="wrap">
-      <p class="mani-text" id="maniText">Most brands are shouting into a feed that doesn't care. We build <strong style="font-weight:500;background:linear-gradient(100deg,#ff3d9a,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent">brands worth following</strong>, content worth saving, and communities worth buying from.</p>
+      <p class="mani-text" id="maniText">Most brands are shouting into a feed that doesn't care. We build brands worth following, content worth saving, and communities worth buying from.</p>
     </div>
   </div>
 </div>
@@ -361,98 +359,139 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 gsap.registerPlugin(ScrollTrigger);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
-/* Lenis */
-const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);
-gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+/* ── Lenis smooth scroll wired to ScrollTrigger ── */
+const lenis=new Lenis({lerp:.09});
+lenis.on('scroll',ScrollTrigger.update);
+gsap.ticker.add(t=>lenis.raf(t*1000));
+gsap.ticker.lagSmoothing(0);
 
-/* theme */
+/* ── Theme toggle ── */
 function toggleTheme(){
-  const d=document.documentElement.dataset.theme==='light';
-  document.documentElement.dataset.theme=d?'dark':'light';
-  [$('#theme'),$('#themeMenu')].filter(Boolean).forEach(btn=>btn.textContent=d?'DARK':'LIGHT');
+  const isDark=document.documentElement.dataset.theme==='dark';
+  document.documentElement.dataset.theme=isDark?'light':'dark';
+  [$('#theme'),$('#themeMenu')].filter(Boolean).forEach(b=>b.textContent=isDark?'DARK':'LIGHT');
 }
 $('#theme').onclick=toggleTheme;
 if($('#themeMenu'))$('#themeMenu').onclick=toggleTheme;
 
-/* hamburger */
-let open=false;const bg=$('#bg'),menu=$('#menu');
-function toggle(){
-  open=!open;bg.classList.toggle('on',open);menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));
-  if(open){lenis.stop();gsap.to('#menu a.m',{y:0,opacity:1,stagger:.06,duration:.6,ease:'power3.out'})}
-  else{lenis.start();gsap.to('#menu a.m',{y:20,opacity:0,duration:.32,ease:'power2.inOut'})}
+/* ── Hamburger menu ── */
+let menuOpen=false;
+const bgBtn=$('#bg'),menuEl=$('#menu');
+function toggleMenu(){
+  menuOpen=!menuOpen;
+  bgBtn.classList.toggle('on',menuOpen);
+  menuEl.classList.toggle('open',menuOpen);
+  menuEl.setAttribute('aria-hidden',String(!menuOpen));
+  if(menuOpen){
+    lenis.stop();
+    gsap.to('#menu a.m',{y:0,opacity:1,stagger:.06,duration:.6,ease:'power3.out'});
+  } else {
+    lenis.start();
+    gsap.to('#menu a.m',{y:20,opacity:0,duration:.32,ease:'power2.inOut'});
+  }
 }
-bg.onclick=toggle;
-$$('#menu a').forEach(a=>a.addEventListener('click',()=>{if(open)toggle()}));
+bgBtn.onclick=toggleMenu;
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>{if(menuOpen)toggleMenu()}));
 
-/* hero entrance */
-gsap.from('.ab-rv',{opacity:0,y:60,duration:1,ease:'power3.out',stagger:.12,delay:.1});
+/* ── Hero entrance (only in-viewport .ab-rv elements) ── */
+const heroReveal=$$('.ab-rv').filter(el=>el.getBoundingClientRect().top<window.innerHeight);
+if(heroReveal.length){
+  gsap.from(heroReveal,{opacity:0,y:60,duration:1,ease:'power3.out',stagger:.12,delay:.15});
+}
 
-/* pin-line text reveal on scroll */
+/* ── Pin-intro line reveal ── */
 $$('.pin-line span').forEach(el=>{
-  gsap.to(el,{y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el.closest('.pin-wrap'),start:'top 70%',toggleActions:'play none none reverse'}});
+  gsap.to(el,{y:0,duration:1.1,ease:'power3.out',
+    scrollTrigger:{trigger:el.closest('.pin-wrap'),start:'top 65%',toggleActions:'play none none reverse'}
+  });
 });
 
-/* scroll-reveal for other elements */
+/* ── Generic scroll-reveal for below-fold .ab-rv ── */
 $$('.ab-rv').forEach(el=>{
-  if(el.getBoundingClientRect().top<window.innerHeight)return;
-  gsap.from(el,{opacity:0,y:50,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+  if(el.getBoundingClientRect().top<=window.innerHeight)return; // already handled above
+  gsap.from(el,{opacity:0,y:48,duration:1,ease:'power3.out',
+    scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none none'}
+  });
 });
 
-/* stat counters */
+/* ── Stat counters ── */
 $$('[data-n]').forEach(el=>{
-  const o={v:0};
-  gsap.to(o,{v:+el.dataset.n,duration:2,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%'},onUpdate:()=>el.textContent=Math.round(o.v)+(el.dataset.s||'')});
+  const obj={v:0};
+  gsap.to(obj,{v:+el.dataset.n,duration:2,ease:'power2.out',
+    scrollTrigger:{trigger:el,start:'top 90%'},
+    onUpdate(){el.textContent=Math.round(obj.v)+(el.dataset.s||'')}
+  });
 });
 
-/* team card 3D tilt */
-$$('.mem').forEach(c=>{
-  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(c,{rotateY:x*10,rotateX:-y*10,transformPerspective:900,duration:.4})});
-  c.addEventListener('mouseleave',()=>gsap.to(c,{rotateX:0,rotateY:0,duration:.8,ease:'elastic.out(1,.4)'}));
+/* ── Team card 3D tilt ── */
+$$('.mem').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    gsap.to(card,{rotateY:x*10,rotateX:-y*10,transformPerspective:900,duration:.4,ease:'power2.out'});
+  });
+  card.addEventListener('mouseleave',()=>gsap.to(card,{rotateX:0,rotateY:0,duration:.8,ease:'elastic.out(1,.4)'}));
 });
 
-/* values — horizontal scroll on pin */
-(function(){
-  const isMobile=window.matchMedia('(max-width:768px)').matches;
-  if(isMobile)return;
-  const pin=$('#valsPin'),sticky=pin.querySelector('.vals-sticky'),track=$('#valsTrack');
-  const totalScroll=()=>track.scrollWidth-window.innerWidth;
-  ScrollTrigger.create({
-    trigger:pin,start:'top top',end:()=>'+='+(totalScroll()+window.innerHeight*0.5),pin:sticky,pinSpacing:false,
-    onUpdate(self){gsap.set(track,{x:-self.progress*totalScroll()})}
-  });
-  /* individual card entrance */
-  track.querySelectorAll('.val-card').forEach((c,i)=>{
-    gsap.from(c,{opacity:0,y:40,scale:.96,duration:.7,ease:'power3.out',scrollTrigger:{trigger:pin,start:`${i/5*80+10}% top`,toggleActions:'play none none reverse'}});
-  });
-})();
-
-/* manifesto pinned word reveal */
-(function(){
-  const isMobile=window.matchMedia('(max-width:768px)').matches;
-  const maniPin=$('#maniPin'),maniText=$('#maniText');
-  /* split to words */
-  maniText.childNodes.forEach(n=>{
-    if(n.nodeType===3){
-      const frag=document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach(tok=>{
-        if(!tok.trim()){frag.appendChild(document.createTextNode(tok));return}
-        const sp=document.createElement('span');sp.textContent=tok;frag.appendChild(sp);
-      });
-      n.replaceWith(frag);
-    } else {
-      n.style.display='inline';
+/* ── Values horizontal scroll — desktop only ── */
+const mm=gsap.matchMedia();
+mm.add('(min-width:769px)',()=>{
+  const stage=$('#valsStage'),track=$('#valsTrack');
+  const getW=()=>track.scrollWidth-stage.offsetWidth;
+  gsap.to(track,{
+    x:()=>-getW(),ease:'none',
+    scrollTrigger:{
+      trigger:stage,pin:true,scrub:1,
+      end:()=>'+='+(getW()+window.innerWidth*.1),
+      invalidateOnRefresh:true
     }
   });
-  if(isMobile){gsap.to('#maniText > span',{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:maniText,start:'top 85%',end:'bottom 50%',scrub:true}});return}
-  const sticky=maniPin.querySelector('.mani-sticky');
-  ScrollTrigger.create({
-    trigger:maniPin,start:'top top',end:'bottom bottom',pin:sticky,pinSpacing:false
+  return ()=>{gsap.set(track,{x:0})};
+});
+
+/* ── Manifesto word reveal — desktop pin, mobile simple scrub ── */
+(function(){
+  const maniInner=$('#maniInner'),maniText=$('#maniText');
+  /* split to .w spans safely (handle existing element children too) */
+  const nodes=[...maniText.childNodes];
+  maniText.innerHTML='';
+  nodes.forEach(n=>{
+    if(n.nodeType===3){
+      n.textContent.split(/\s+/).filter(Boolean).forEach((word,i,arr)=>{
+        const sp=document.createElement('span');sp.className='w';sp.textContent=word;
+        maniText.appendChild(sp);
+        if(i<arr.length-1)maniText.appendChild(document.createTextNode(' '));
+      });
+    } else {
+      /* element node (strong, em, etc.): wrap its text in .w spans */
+      const el=n.cloneNode(true);
+      const wrapper=document.createElement('span');wrapper.className='w';
+      wrapper.appendChild(el);maniText.appendChild(wrapper);
+    }
   });
-  gsap.to('#maniText > span',{opacity:1,stagger:.12,ease:'none',scrollTrigger:{trigger:maniPin,start:'top top',end:'80% bottom',scrub:true}});
+  const words=[...maniText.querySelectorAll('.w')];
+  mm.add('(min-width:769px)',()=>{
+    gsap.to(words,{opacity:1,stagger:.06,ease:'none',
+      scrollTrigger:{trigger:maniInner,pin:true,scrub:1,
+        start:'top top',end:'+=200%',invalidateOnRefresh:true}
+    });
+    return ()=>{gsap.set(words,{opacity:.08})};
+  });
+  mm.add('(max-width:768px)',()=>{
+    gsap.to(words,{opacity:1,stagger:.08,ease:'none',
+      scrollTrigger:{trigger:maniText,start:'top 85%',end:'bottom 30%',scrub:true}
+    });
+  });
 })();
 
-/* magnetic CTAs */
-$$('.cta').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.3})});b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}))});
+/* ── Magnetic CTAs ── */
+$$('.cta').forEach(b=>{
+  b.addEventListener('mousemove',e=>{
+    const r=b.getBoundingClientRect();
+    gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.3});
+  });
+  b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}));
+});
 </script>
 </body>
 </html>
