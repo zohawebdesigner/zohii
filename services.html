@@ -98,7 +98,7 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
 
 /* service anchor sub-nav (sticky bar below main nav) */
-.srv-subnav{position:sticky;top:68px;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.srv-subnav{position:sticky;top:72px;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .srv-subnav::-webkit-scrollbar{display:none}
 .srv-subnav-inner{display:flex;align-items:center;gap:4px;padding:10px clamp(16px,calc(50vw - 620px + 24px),80px);width:max-content;min-width:100%}
 .srv-subnav a{display:inline-flex;align-items:center;white-space:nowrap;padding:7px 16px;border-radius:99px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);transition:color .3s,background .3s;flex-shrink:0}
@@ -155,7 +155,7 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 .seed-card p{font-size:clamp(13px,1.2vw,15px);font-weight:200;line-height:1.55;color:var(--mut);margin:0;flex:1}
 
 /* pkg note */
-.pkg-note{margin-top:24px;font-size:clamp(13px,1.2vw,16px);font-weight:200;color:var(--mut);text-align:center}
+.pkg-note{margin-top:24px;font-size:clamp(13px,1.2vw,16px);font-weight:200;color:var(--mut);text-align:center;overflow-wrap:break-word;word-break:break-word;max-width:100%}
 .pkg-note a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 
 /* ── PHILOSOPHY QUOTES ── */
@@ -218,18 +218,6 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
   </div>
 </header>
 
-<!-- sticky service sub-nav -->
-<div class="srv-subnav" aria-label="Jump to service">
-  <div class="srv-subnav-inner">
-    <a href="#social">01 · Social Media</a>
-    <a href="#content">02 · Content Creation</a>
-    <a href="#strategy">03 · Brand Strategy</a>
-    <a href="#web">04 · Web &amp; Design</a>
-    <a href="#community">05 · Community &amp; DMs</a>
-    <a href="#addons">06 · Add-ons</a>
-  </div>
-</div>
-
 <!-- ═══ PRICING PHILOSOPHY ═══ -->
 <div class="dark-box">
   <div class="price-phil sv-rv">
@@ -240,6 +228,18 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
       <a class="cta" href="index.html#contact"><span>REQUEST YOUR PRICE SHEET</span><span>→</span></a>
       <a class="cta-ghost" style="border-color:#26262c;color:#f5f3ee" href="about.html">Why we work this way</a>
     </div>
+  </div>
+</div>
+
+<!-- sticky service sub-nav (after pricing intro) -->
+<div class="srv-subnav" aria-label="Jump to service">
+  <div class="srv-subnav-inner">
+    <a href="#social">01 · Social Media</a>
+    <a href="#content">02 · Content Creation</a>
+    <a href="#strategy">03 · Brand Strategy</a>
+    <a href="#web">04 · Web &amp; Design</a>
+    <a href="#community">05 · Community &amp; DMs</a>
+    <a href="#addons">06 · Add-ons</a>
   </div>
 </div>
 
