@@ -7,7 +7,8 @@
 <meta name="description" content="Meet Zoha Khan and the team behind the strategy. Three creatives turning scroll into sales for brands across Instagram, TikTok and LinkedIn.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://zohawebdesign.com/about.html">
-<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff3d9a'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
@@ -20,25 +21,25 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 a{color:inherit;text-decoration:none}
 .hl{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:500}
 .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
-section{padding:clamp(64px,10vw,130px) 0}
+section{padding:clamp(64px,8vw,110px) 0}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-h1,h2{font-weight:500;letter-spacing:-.03em;line-height:1.02}
-h1{font-size:clamp(46px,8vw,118px)}h2{font-size:clamp(34px,5vw,68px);margin:18px 0}
-.lead{font-size:clamp(18px,2vw,26px);font-weight:200;line-height:1.5;color:var(--mut);max-width:640px}
+h2{font-weight:500;letter-spacing:-.03em;line-height:1.05;font-size:clamp(30px,4vw,58px);margin:16px 0}
+.lead{font-size:clamp(16px,1.5vw,21px);font-weight:200;line-height:1.55;color:var(--mut);max-width:580px}
 /* nav */
 nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;z-index:50}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(1240px,100% - 32px);margin:auto;padding:10px 12px 10px 22px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px)}
 .logo{font-weight:500;display:flex;align-items:center;gap:10px;min-width:0}.logo::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:0 0 0 6px rgba(168,85,247,.14);display:inline-block;flex-shrink:0}
 .ctl{display:flex;gap:8px;align-items:center;margin-left:auto}
 .chip{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:99px;padding:9px 14px;font:inherit;font-size:11px;letter-spacing:.12em;cursor:pointer}
-.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#a855f7;margin-right:7px}
 .burger{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;display:grid;place-content:center;gap:5px;position:relative;z-index:2}
 .burger s{display:block;width:18px;height:1.5px;background:var(--fg);transition:.3s}
 .burger.on s:first-child{transform:translateY(3.2px) rotate(45deg)}.burger.on s:last-child{transform:translateY(-3.2px) rotate(-45deg)}
-.cta{position:relative;display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border:0;border-radius:99px;font:600 13px Poppins;letter-spacing:.14em;color:#fff;background:var(--g);cursor:pointer;overflow:hidden;box-shadow:0 0 0 0 rgba(255,61,154,.5);animation:pulse 2.4s infinite}
+.cta{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border:0;border-radius:99px;font:600 12px Poppins;letter-spacing:.14em;color:#fff;background:var(--g);cursor:pointer;overflow:hidden;box-shadow:0 0 0 0 rgba(255,61,154,.5);animation:pulse 2.4s infinite;text-decoration:none}
 .cta::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 2.8s infinite}
 .cta span{position:relative;transition:transform .3s}.cta:hover span:last-child{transform:translateX(5px)}
 .cta.sm{padding:11px 20px;font-size:11px}
+.cta-ghost{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:99px;border:1.5px solid var(--line);font:600 11px Poppins;letter-spacing:.14em;color:var(--fg);transition:border-color .3s,background .3s,color .3s}
+.cta-ghost:hover{border-color:var(--fg);background:var(--fg);color:var(--bg)}
 @keyframes pulse{70%{box-shadow:0 0 0 16px rgba(255,61,154,0)}100%{box-shadow:0 0 0 0 rgba(255,61,154,0)}}
 @keyframes shine{60%,100%{transform:translateX(120%)}}
 /* menu */
@@ -64,9 +65,6 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 .menu-socials a.soc{justify-content:flex-start;min-width:0}
 .soc.soc-ic{padding:0;gap:0}.soc-ic .soc-i{width:42px;height:42px;background:transparent}.soc-ic:hover .soc-i{background:transparent;color:#fff}
 .footer-socials a.soc{font-size:12px}.footer-socials a.soc:hover{color:#fff}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;transition:transform .4s,border-color .4s}
-.card:hover{transform:translateY(-6px);border-color:#a855f7}
-.card h3{font-weight:500;font-size:24px;margin:14px 0 10px;letter-spacing:-.02em}.card p{font-weight:200;font-size:17px;line-height:1.55;color:var(--mut)}
 .band{border-radius:40px;padding:clamp(40px,7vw,90px) 28px;text-align:center;background:var(--card);border:1px solid var(--line)}
 .band .lead{margin:0 auto 30px}
 .site-footer{margin-top:80px;padding:48px 0 24px;background:var(--card);border-top:1px solid var(--line)}
@@ -82,67 +80,104 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 .dark-box .band{background:transparent;border:0}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 [hidden]{display:none!important}
-@media(max-width:1023px){.nl{display:none}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column;align-items:flex-start}.nav{width:min(1240px,100% - 16px);padding:8px 10px 8px 14px}.ctl .cta.sm{display:none}.ctl #theme{display:none}.chip.hide{display:none}#menu .wrap{grid-template-columns:1fr;gap:18px}#menu .menu-side{grid-template-columns:1fr 1fr;max-width:none;width:min(100%,420px)}.menu-actions,.menu-socials{justify-content:flex-start}.menu-links{display:grid;gap:6px}}
+@media(max-width:1023px){.nl{display:none}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column;align-items:flex-start}.nav{width:min(1240px,100% - 16px);padding:8px 10px 8px 14px}.ctl .cta.sm{display:none}.ctl #theme{display:none}#menu .wrap{grid-template-columns:1fr;gap:18px}#menu .menu-side{grid-template-columns:1fr 1fr;max-width:none;width:min(100%,420px)}.menu-actions,.menu-socials{justify-content:flex-start}.menu-links{display:grid;gap:6px}}
 @media(max-width:680px){#menu{padding-top:90px}#menu .wrap{width:min(1240px,100% - 22px)}.nav{border-radius:22px}.logo{font-size:18px}.burger{width:38px;height:38px}#menu .menu-side{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:none}.menu-actions,.menu-socials{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start}#menu .wrap{display:block}#menu .menu-links{display:grid;gap:8px}}
 
-/* ─── ABOUT PAGE STYLES ─── */
-/* hero */
-.ab-hero{min-height:90vh;display:flex;align-items:center;padding-top:100px;position:relative;overflow:hidden}
-.ab-hero .blob{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(130px);opacity:.22;background:var(--g);right:-140px;top:5%;pointer-events:none}
-.ab-hero h1{margin-top:22px}
-.ab-hero .lead{margin-top:28px;max-width:700px}
-.ab-tag{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+/* ════════════════ ABOUT PAGE ════════════════ */
 
-/* pinned intro section */
+/* ── HERO ── */
+.ab-hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:88px;position:relative;overflow:hidden}
+.ab-blob{position:absolute;border-radius:50%;filter:blur(140px);pointer-events:none}
+.ab-blob-1{width:560px;height:560px;opacity:.2;background:linear-gradient(135deg,#ff3d9a,#a855f7);right:-140px;top:0}
+.ab-blob-2{width:280px;height:280px;opacity:.12;background:#ff3d9a;left:-80px;bottom:8%}
+.ab-hero-wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(32px,5vw,60px) 0}
+.ab-hero-left h1{font-size:clamp(38px,4.8vw,76px);font-weight:600;letter-spacing:-.04em;line-height:1.02;margin-top:20px}
+.ab-hero-left .lead{margin-top:20px;max-width:520px}
+.ab-hero-ctas{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:32px}
+.ab-tag{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+/* scroll hint */
+.scroll-hint{display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:clamp(28px,4vw,48px)}
+.sh-line{width:36px;height:1px;background:var(--mut);transform-origin:left;animation:shpulse 2.2s ease-in-out infinite}
+@keyframes shpulse{0%,100%{transform:scaleX(1);opacity:.4}50%{transform:scaleX(.4);opacity:1}}
+/* hero right: floating stat cards */
+.ab-hero-right{position:relative;height:clamp(340px,42vw,500px)}
+.hero-ring{position:absolute;inset:12%;border-radius:50%;border:1.5px dashed var(--line);animation:ringrot 22s linear infinite}
+@keyframes ringrot{to{transform:rotate(360deg)}}
+.hf{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,1.8vw,22px) clamp(18px,2.2vw,28px);display:flex;flex-direction:column;gap:4px}
+.hf-1{top:8%;left:0;animation:hffloat 5.5s ease-in-out infinite}
+.hf-2{bottom:8%;right:0;animation:hffloat 7s ease-in-out infinite .8s}
+.hf-3{top:40%;right:4%;background:color-mix(in srgb,#a855f7 10%,var(--card));border-color:color-mix(in srgb,#a855f7 30%,var(--line));animation:hffloat 6.2s ease-in-out infinite 1.4s}
+@keyframes hffloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hf-num{font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hf-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:900px){.ab-hero-wrap{grid-template-columns:1fr}.ab-hero-right{display:none}}
+
+/* ── PINNED INTRO ── */
 .pin-wrap{position:relative;overflow:hidden}
-.pin-inner{min-height:100vh;display:flex;align-items:center;padding:clamp(60px,10vw,130px) 0}
-.pin-text{max-width:900px}
-.pin-text h2{font-size:clamp(38px,6vw,88px);margin:0}
+.pin-inner{min-height:100vh;display:flex;align-items:center;padding:clamp(60px,8vw,110px) 0}
+.pin-text{max-width:860px}
+.pin-text h2{font-size:clamp(32px,4.5vw,72px);margin:0;letter-spacing:-.04em;line-height:1.05}
 .pin-line{display:block;overflow:hidden}
 .pin-line span{display:block;transform:translateY(100%)}
 
-/* story section */
-.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
-.story-num{font-size:clamp(100px,18vw,240px);font-weight:700;line-height:.85;letter-spacing:-.05em;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.12;user-select:none;pointer-events:none}
-.story-body h2{margin:0 0 24px}
-.story-body p{font-size:clamp(16px,1.6vw,20px);font-weight:200;line-height:1.65;color:var(--mut);margin-bottom:16px}
-@media(max-width:768px){.story-grid{grid-template-columns:1fr}.story-num{display:none}}
+/* ── STORY ── */
+.story-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(40px,6vw,80px);align-items:start}
+.story-body h2{margin:0 0 20px;font-size:clamp(28px,3.5vw,50px)}
+.story-body p{font-size:clamp(15px,1.4vw,18px);font-weight:200;line-height:1.65;color:var(--mut);margin-bottom:14px}
+.story-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+/* timeline on right */
+.story-timeline{display:flex;flex-direction:column;padding-top:clamp(10px,2vw,24px)}
+.st-item{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line)}
+.st-item:first-child{padding-top:0;border-top:1px solid var(--line)}
+.st-year{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding-top:2px}
+.st-item p{font-size:clamp(14px,1.3vw,17px);font-weight:300;line-height:1.5;color:var(--fg);margin:0}
+.st-item:last-child .st-year{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:768px){.story-grid{grid-template-columns:1fr}.story-timeline{margin-top:32px}}
 
-/* stats bar */
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats-row b{display:block;font-size:clamp(44px,6vw,80px);font-weight:500;letter-spacing:-.04em;line-height:1}
-.stats-row small{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);display:block;margin-top:8px}
+/* ── STATS BAR ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;padding:clamp(40px,5vw,72px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-row b{display:block;font-size:clamp(38px,5vw,68px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.stats-row small{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);display:block;margin-top:8px}
 @media(max-width:680px){.stats-row{grid-template-columns:1fr 1fr}}
 
-/* team */
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
-.mem{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:16px;transform-style:preserve-3d;will-change:transform;transition:border-color .4s}
+/* ── TEAM ── */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.mem{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:14px;transform-style:preserve-3d;will-change:transform;transition:border-color .4s}
 .mem:hover{border-color:#a855f7}
-.av{aspect-ratio:1/1.1;border-radius:22px;display:grid;place-content:center;font-size:90px;font-weight:600;color:rgba(255,255,255,.92);position:relative;overflow:hidden}
+.av{aspect-ratio:1/1.1;border-radius:18px;display:grid;place-content:center;position:relative;overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
-.av::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 55%)}
-.mem .in{padding:20px 10px 12px}
-.mem h3{font-size:26px;font-weight:500;letter-spacing:-.02em}
-.role{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 12px}
-.mem p{font-size:17px;font-weight:200;line-height:1.55;color:var(--mut)}
+.av::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.25),transparent 55%)}
+.mem .in{padding:16px 8px 10px}
+.mem h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.role{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:5px 0 10px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:500}
+.mem p{font-size:15px;font-weight:200;line-height:1.55;color:var(--mut)}
+.team-cta-row{margin-top:40px;display:flex;justify-content:center;gap:14px}
 @media(max-width:768px){.team-grid{grid-template-columns:1fr}}
 
-/* values – horizontal scroll (ScrollTrigger owns the pin; no CSS sticky conflict) */
+/* ── VALUES SECTION ── */
 .vals-section{position:relative}
+.vals-header{padding:clamp(64px,8vw,110px) 0 clamp(28px,3.5vw,44px)}
+.vals-header h2{max-width:600px}
+.vals-header .lead{margin-top:12px}
+.vals-hint{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-top:20px}
+.vals-hint::after{content:"→";display:inline-block;animation:arrowhint 1.4s ease-in-out infinite}
+@keyframes arrowhint{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 .vals-stage{overflow:hidden;display:flex;align-items:center;height:100vh}
-.vals-track{display:flex;gap:24px;width:max-content;padding:0 clamp(16px,2.5vw,36px)}
-.val-card{flex:0 0 clamp(300px,36vw,480px);background:var(--card);border:1px solid var(--line);border-radius:36px;padding:clamp(32px,4vw,52px);display:flex;flex-direction:column;gap:14px}
-.val-num{font-size:clamp(56px,8vw,100px);font-weight:700;letter-spacing:-.05em;line-height:1;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.val-card h3{font-size:clamp(22px,2.4vw,32px);font-weight:500;letter-spacing:-.02em;margin:0}
-.val-card p{font-size:clamp(15px,1.4vw,18px);font-weight:200;line-height:1.6;color:var(--mut);margin:0}
-@media(max-width:768px){.vals-stage{height:auto;overflow:visible}.vals-track{flex-direction:column;width:100%;padding:0;gap:16px}.val-card{flex:none;max-width:none}}
+.vals-track{display:flex;gap:20px;width:max-content;padding:0 clamp(16px,2.5vw,36px)}
+.val-card{flex:0 0 clamp(250px,24vw,340px);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,2.5vw,38px);display:flex;flex-direction:column;gap:12px}
+.val-num{font-size:clamp(44px,5vw,72px);font-weight:700;letter-spacing:-.05em;line-height:1;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.val-card h3{font-size:clamp(17px,1.6vw,24px);font-weight:500;letter-spacing:-.02em;margin:0}
+.val-card p{font-size:clamp(13px,1.2vw,16px);font-weight:200;line-height:1.6;color:var(--mut);margin:0}
+@media(max-width:768px){.vals-stage{height:auto;overflow:visible}.vals-track{flex-direction:column;width:100%;padding:0;gap:14px}.val-card{flex:none;max-width:none}}
 
-/* manifesto pinned word reveal (ScrollTrigger owns the pin; no CSS sticky conflict) */
+/* ── MANIFESTO ── */
 .mani-stage{overflow:hidden}
-.mani-inner{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:clamp(64px,10vw,130px) 0}
-.mani-text{font-size:clamp(32px,5.5vw,80px);font-weight:300;line-height:1.15;letter-spacing:-.04em;max-width:min(1100px,90vw);text-align:center}
-.mani-text .w{opacity:.08;display:inline;margin-right:.22em}
-@media(max-width:768px){.mani-text{font-size:clamp(24px,6vw,48px)}}
+.mani-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:clamp(60px,8vw,100px) 0}
+.mani-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:28px}
+.mani-text{font-size:clamp(22px,2.8vw,46px);font-weight:300;line-height:1.3;letter-spacing:-.03em;max-width:min(900px,88vw);text-align:center}
+.mani-text .w{opacity:.08;display:inline;margin-right:.2em}
+.mani-cta-row{margin-top:48px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+@media(max-width:768px){.mani-text{font-size:clamp(20px,5vw,32px)}}
 </style>
 </head>
 <body>
@@ -155,28 +190,65 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 <a class="m" href="index.html"><span>Home</span></a><a class="m" href="about.html"><span>About us</span></a><a class="m" href="services.html"><span>Our Services</span></a><a class="m" href="index.html#portfolio"><span>Portfolio</span></a><a class="m" href="index.html#cases"><span>Case studies</span></a><a class="m" href="index.html#pricing"><span>Pricing</span></a><a class="m" href="index.html#contact"><span>Get free audit</span></a>
 </div>
 <div class="menu-side"><div class="menu-actions"><button class="chip" id="themeMenu">LIGHT</button></div>
-<div class="menu-socials"><a class="soc" href="https://www.instagram.com/zoha.webdesign" target="_blank" rel="noreferrer noopener" aria-label="Instagram"><i class="soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></i><span>Instagram</span><em>↗</em></a><a class="soc" href="https://www.tiktok.com/@zohawebdesigns" target="_blank" rel="noreferrer noopener" aria-label="TikTok"><i class="soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 3c.3 2.5 2 4.2 4.6 4.4"/></svg></i><span>TikTok</span><em>↗</em></a><a class="soc" href="https://www.linkedin.com/in/zohakhanwebdesigner" target="_blank" rel="noreferrer noopener" aria-label="LinkedIn"><i class="soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M12 13c0-1.6 1-2.6 2.4-2.6S17 11.4 17 13v3"/></svg></i><span>LinkedIn</span><em>↗</em></a></div></div></div></div>
+<div class="menu-socials">
+<a class="soc" href="https://www.instagram.com/zoha.webdesign" target="_blank" rel="noreferrer noopener" aria-label="Instagram"><i class="soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></i><span>Instagram</span><em>↗</em></a>
+<a class="soc" href="https://www.tiktok.com/@zohawebdesigns" target="_blank" rel="noreferrer noopener" aria-label="TikTok"><i class="soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 3c.3 2.5 2 4.2 4.6 4.4"/></svg></i><span>TikTok</span><em>↗</em></a>
+<a class="soc" href="https://www.linkedin.com/in/zohakhanwebdesigner" target="_blank" rel="noreferrer noopener" aria-label="LinkedIn"><i class="soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M12 13c0-1.6 1-2.6 2.4-2.6S17 11.4 17 13v3"/></svg></i><span>LinkedIn</span><em>↗</em></a>
+</div></div></div></div>
 
 <main>
 
-<!-- ─── HERO ─── -->
+<!-- ═══ HERO ═══ -->
 <header class="ab-hero">
-  <div class="blob"></div>
+  <div class="ab-blob ab-blob-1"></div>
+  <div class="ab-blob ab-blob-2"></div>
   <div class="wrap">
-    <span class="pill ab-rv">About us</span>
-    <h1 class="ab-rv">We don't just post.<br>We build <span class="hl">brands that sell.</span></h1>
-    <p class="lead ab-rv">A small, senior team that turns scroll-stopping content into real revenue — for founders who are done guessing and ready to grow.</p>
-    <div class="ab-tag ab-rv">
-      <span class="pill">Strategy</span>
-      <span class="pill">Content Creation</span>
-      <span class="pill">Community Management</span>
-      <span class="pill">Web Development</span>
-      <span class="pill">Video Editing</span>
+    <div class="ab-hero-wrap">
+
+      <!-- LEFT: text -->
+      <div class="ab-hero-left">
+        <span class="pill ab-rv">About us</span>
+        <h1 class="ab-rv">We build<br><span class="hl">brands</span><br>that sell.</h1>
+        <p class="lead ab-rv">A small, senior team turning scroll into real revenue — for founders who are done guessing and ready to actually grow.</p>
+        <div class="ab-hero-ctas ab-rv">
+          <a class="cta" href="index.html#contact"><span>GET FREE AUDIT</span><span>→</span></a>
+          <a class="cta-ghost" href="#our-story">Our story ↓</a>
+        </div>
+        <div class="ab-tag ab-rv">
+          <span class="pill">Strategy</span>
+          <span class="pill">Content</span>
+          <span class="pill">Web Dev</span>
+          <span class="pill">Video</span>
+          <span class="pill">Community</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: floating stat cards -->
+      <div class="ab-hero-right ab-rv" aria-hidden="true">
+        <div class="hero-ring"></div>
+        <div class="hf hf-1">
+          <span class="hf-num">25M+</span>
+          <span class="hf-label">Views Generated</span>
+        </div>
+        <div class="hf hf-2">
+          <span class="hf-num">60+</span>
+          <span class="hf-label">Brands Grown</span>
+        </div>
+        <div class="hf hf-3">
+          <span class="hf-num">3+</span>
+          <span class="hf-label">Years of Results</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="scroll-hint ab-rv">
+      <span>Scroll</span>
+      <div class="sh-line"></div>
     </div>
   </div>
 </header>
 
-<!-- ─── PINNED INTRO ─── -->
+<!-- ═══ PINNED INTRO ═══ -->
 <div class="pin-wrap dark-box">
   <div class="pin-inner">
     <div class="wrap">
@@ -194,23 +266,44 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
   </div>
 </div>
 
-<!-- ─── OUR STORY ─── -->
-<section>
+<!-- ═══ OUR STORY ═══ -->
+<section id="our-story">
   <div class="wrap">
     <div class="story-grid">
-      <div class="story-num ab-rv" aria-hidden="true">ZK</div>
       <div class="story-body ab-rv">
         <span class="pill" style="margin-bottom:16px">How it started</span>
-        <h2 style="margin-top:0">Built from a belief that good content should pay for itself.</h2>
-        <p>Zoha Khan started in 2021 with one clear frustration: brands were pouring money into content that looked great but converted nothing. Pretty grids, low sales. So she rebuilt the system from scratch — strategy first, visuals second, results always.</p>
-        <p>Ahmad joined to cover web and design, turning social traffic into high-converting landing pages. Zainab came next, bringing the sharp edits and hook-first pacing that make Reels impossible to skip. Three different skills, one shared obsession: making every post earn its place.</p>
-        <p>Today we work with brands across Dubai, the UK, the US and Australia. The team is still small — deliberately. Because small means senior. And senior means your brand is never handed to a junior account manager learning on your budget.</p>
+        <h2>Built from the belief that good content should pay for itself.</h2>
+        <p>Zoha Khan started in 2021 with one clear frustration: brands were pouring money into content that looked great but converted nothing. Pretty grids, low sales. So she rebuilt the system — strategy first, visuals second, results always.</p>
+        <p>Ahmad joined to cover web and design, turning social traffic into high-converting landing pages. Zainab came next, bringing the sharp edits and hook-first pacing that make Reels impossible to skip.</p>
+        <p>Today we work with brands across Dubai, the UK, the US and Australia. The team is still small — deliberately. Because small means senior.</p>
+        <div class="story-ctas">
+          <a class="cta" href="index.html#contact"><span>WORK WITH US</span><span>→</span></a>
+          <a class="cta-ghost" href="services.html">See our services</a>
+        </div>
+      </div>
+      <div class="story-timeline ab-rv">
+        <div class="st-item">
+          <span class="st-year">2021</span>
+          <p>Zoha launches with one obsession: strategy before aesthetics. First client, first real results.</p>
+        </div>
+        <div class="st-item">
+          <span class="st-year">2022</span>
+          <p>Ahmad joins — web and social become one connected system. Traffic finally converts.</p>
+        </div>
+        <div class="st-item">
+          <span class="st-year">2023</span>
+          <p>Zainab arrives. Reels that stop the scroll, every time. Views hit the millions.</p>
+        </div>
+        <div class="st-item">
+          <span class="st-year">Now</span>
+          <p>60+ brands, 4 countries, 25M+ views. One obsession: making every post earn its place.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─── STATS ─── -->
+<!-- ═══ STATS ═══ -->
 <section style="padding:0">
   <div class="wrap">
     <div class="stats-row">
@@ -222,7 +315,20 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
   </div>
 </section>
 
-<!-- ─── TEAM ─── -->
+<!-- ═══ MID-PAGE CTA BAND ═══ -->
+<section>
+  <div class="wrap">
+    <div class="band ab-rv" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;text-align:left;padding:clamp(28px,4vw,52px) clamp(24px,4vw,52px)">
+      <div>
+        <p style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:8px">Free · No commitment</p>
+        <h2 style="margin:0;font-size:clamp(22px,2.8vw,38px)">Not sure where your brand is leaking revenue?</h2>
+      </div>
+      <a class="cta" href="index.html#contact" style="flex-shrink:0"><span>GET FREE AUDIT</span><span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TEAM ═══ -->
 <section>
   <div class="wrap">
     <span class="pill ab-rv">The team</span>
@@ -233,84 +339,101 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
         <div class="av" style="background:radial-gradient(135deg,#ff7ac0,#a855f7 55%,#3b1a6e)"><img src="zoha.jpeg" alt="Zoha Khan"></div>
         <div class="in">
           <h3>Zoha Khan</h3>
-          <div class="role hl">Founder · Brand Strategist & Social Media Lead</div>
-          <p>Three years turning scroll into sales. Zoha leads strategy for every client — crafting the positioning, content pillars and growth plan that makes brands impossible to ignore and easy to buy from.</p>
-          <div class="tags"><span class="pill">Social Strategy</span><span class="pill">Brand Voice</span><span class="pill">Community</span><span class="pill">Reels</span></div>
+          <div class="role">Founder · Brand Strategist & Social Media Lead</div>
+          <p>Three years turning scroll into sales. Zoha leads strategy for every client — crafting the positioning, content pillars and growth plan that makes brands impossible to ignore.</p>
+          <div class="tags"><span class="pill">Social Strategy</span><span class="pill">Brand Voice</span><span class="pill">Reels</span></div>
         </div>
       </div>
       <div class="mem ab-rv">
         <div class="av" style="background:radial-gradient(135deg,#3b82f6,#a855f7)"><img src="ahamd.jpeg" alt="Ahmad"></div>
         <div class="in">
           <h3>Ahmad</h3>
-          <div class="role hl">Co-founder · Web Developer & UI Designer</div>
-          <p>Builds the web layer that turns social momentum into leads and sales. Ahmad designs and develops websites, landing pages and lead funnels — fast, modern and built to convert from the first click.</p>
-          <div class="tags"><span class="pill">Web Dev</span><span class="pill">UI Design</span><span class="pill">Animation</span><span class="pill">CRO</span></div>
+          <div class="role">Co-founder · Web Developer & UI Designer</div>
+          <p>Builds the web layer that turns social momentum into leads and sales. Ahmad designs and develops websites, landing pages and lead funnels — fast, modern, built to convert.</p>
+          <div class="tags"><span class="pill">Web Dev</span><span class="pill">UI Design</span><span class="pill">CRO</span></div>
         </div>
       </div>
       <div class="mem ab-rv">
         <div class="av" style="background:radial-gradient(135deg,#f59e0b,#ff3d9a)"><img src="zainab.jpeg" alt="Zainab"></div>
         <div class="in">
           <h3>Zainab</h3>
-          <div class="role hl">Video Editor & Motion Designer</div>
-          <p>The editor who makes people stop scrolling. Zainab cuts Reels, Shorts and ads with hook-first pacing, tight sound design and motion that holds attention long enough to change minds.</p>
-          <div class="tags"><span class="pill">Reels</span><span class="pill">Motion</span><span class="pill">Ads</span><span class="pill">TikTok</span></div>
+          <div class="role">Video Editor & Motion Designer</div>
+          <p>The editor who makes people stop scrolling. Zainab cuts Reels, Shorts and ads with hook-first pacing and motion that holds attention long enough to change minds.</p>
+          <div class="tags"><span class="pill">Reels</span><span class="pill">Motion</span><span class="pill">TikTok</span></div>
         </div>
       </div>
+    </div>
+    <div class="team-cta-row ab-rv">
+      <a class="cta" href="index.html#contact"><span>WORK WITH OUR TEAM</span><span>→</span></a>
+      <a class="cta-ghost" href="services.html">What we offer</a>
     </div>
   </div>
 </section>
 
-<!-- ─── VALUES — Horizontal pinned scroll ─── -->
+<!-- ═══ VALUES — Horizontal pinned scroll ═══ -->
 <div class="vals-section">
+  <div class="wrap ab-rv vals-header">
+    <span class="pill">Our non-negotiables</span>
+    <h2>Five things we <span class="hl">never compromise on.</span></h2>
+    <p class="lead">The principles that drive every strategy, every post, every result.</p>
+    <span class="vals-hint">Scroll to explore</span>
+  </div>
   <div class="vals-stage" id="valsStage">
     <div class="vals-track" id="valsTrack">
-        <div class="val-card">
-          <div class="val-num">01</div>
-          <h3>Results over aesthetics</h3>
-          <p>A beautiful feed that doesn't sell is just an expensive mood board. We build content around your offer first, your aesthetic second. Every post has a job. If it doesn't do it, it doesn't go out.</p>
-        </div>
-        <div class="val-card">
-          <div class="val-num">02</div>
-          <h3>Craft is non-negotiable</h3>
-          <p>We're obsessed with the details others skip — the hook timing, the colour contrast, the caption rhythm. Craft is what separates content that gets saved from content that gets scrolled. We never cut corners on it.</p>
-        </div>
-        <div class="val-card">
-          <div class="val-num">03</div>
-          <h3>Honest numbers, always</h3>
-          <p>We report what actually happened, not what looks good on a slide deck. Reach, saves, DM conversions, revenue impact — real data every month, with a clear explanation of what it means and what we're doing about it.</p>
-        </div>
-        <div class="val-card">
-          <div class="val-num">04</div>
-          <h3>One team, full picture</h3>
-          <p>Strategy, content and web under one roof means no broken handoffs. Your social plan and your website speak the same language, run the same offer, and push people through the same funnel. No gaps, no excuses.</p>
-        </div>
-        <div class="val-card">
-          <div class="val-num">05</div>
-          <h3>Your brand, not ours</h3>
-          <p>We build systems you understand and own. No black boxes. At any point you can see exactly what we're doing, why we're doing it, and how to keep it running if you ever choose to bring things in-house.</p>
-        </div>
+      <div class="val-card">
+        <div class="val-num">01</div>
+        <h3>Results over aesthetics</h3>
+        <p>A beautiful feed that doesn't sell is just an expensive mood board. Every post has a job. If it doesn't do it, it doesn't go out.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-num">02</div>
+        <h3>Craft is non-negotiable</h3>
+        <p>We're obsessed with the details others skip — hook timing, colour contrast, caption rhythm. Craft separates content that gets saved from content that gets scrolled.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-num">03</div>
+        <h3>Honest numbers, always</h3>
+        <p>We report what actually happened, not what looks good on a slide. Reach, saves, DM conversions, revenue impact — real data every month.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-num">04</div>
+        <h3>One team, full picture</h3>
+        <p>Strategy, content and web under one roof means no broken handoffs. Your social plan and your website speak the same language. No gaps, no excuses.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-num">05</div>
+        <h3>Your brand, not ours</h3>
+        <p>We build systems you understand and own. No black boxes. At any point you can see exactly what we're doing and why we're doing it.</p>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ─── MANIFESTO — pinned word reveal ─── -->
+<!-- ═══ MANIFESTO — pinned word reveal ═══ -->
 <div class="mani-stage" id="maniStage">
   <div class="mani-inner" id="maniInner">
-    <div class="wrap">
+    <div class="wrap" style="display:flex;flex-direction:column;align-items:center">
+      <span class="pill mani-label">Our belief</span>
       <p class="mani-text" id="maniText">Most brands are shouting into a feed that doesn't care. We build brands worth following, content worth saving, and communities worth buying from.</p>
+      <div class="mani-cta-row">
+        <a class="cta" href="index.html#contact"><span>GET FREE AUDIT</span><span>→</span></a>
+        <a class="cta-ghost" href="services.html">See how we do it</a>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- ─── CTA ─── -->
+<!-- ═══ FINAL CTA ═══ -->
 <section class="dark-box" id="lets-talk">
   <div class="wrap">
     <div class="band ab-rv">
       <span class="pill">Let's talk</span>
       <h2>Ready to stop guessing <span class="hl">and start growing?</span></h2>
-      <p class="lead">Start with a free audit. Get 5 quick wins in 48 hours, no card, no obligation — just clarity on what's holding your brand back.</p>
-      <a class="cta" href="index.html#contact"><span>GET FREE AUDIT</span><span>→</span></a>
+      <p class="lead">Start with a free audit. Get 5 quick wins in 48 hours — no card, no obligation. Just clarity on what's holding your brand back.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px">
+        <a class="cta" href="index.html#contact"><span>GET FREE AUDIT</span><span>→</span></a>
+        <a class="cta-ghost" style="border-color:#26262c;color:#f5f3ee" href="services.html">See our services</a>
+      </div>
     </div>
   </div>
 </section>
@@ -359,13 +482,13 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 gsap.registerPlugin(ScrollTrigger);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
-/* ── Lenis smooth scroll wired to ScrollTrigger ── */
+/* ── Lenis wired to ScrollTrigger ── */
 const lenis=new Lenis({lerp:.09});
 lenis.on('scroll',ScrollTrigger.update);
 gsap.ticker.add(t=>lenis.raf(t*1000));
 gsap.ticker.lagSmoothing(0);
 
-/* ── Theme toggle ── */
+/* ── Theme ── */
 function toggleTheme(){
   const isDark=document.documentElement.dataset.theme==='dark';
   document.documentElement.dataset.theme=isDark?'light':'dark';
@@ -374,7 +497,7 @@ function toggleTheme(){
 $('#theme').onclick=toggleTheme;
 if($('#themeMenu'))$('#themeMenu').onclick=toggleTheme;
 
-/* ── Hamburger menu ── */
+/* ── Hamburger ── */
 let menuOpen=false;
 const bgBtn=$('#bg'),menuEl=$('#menu');
 function toggleMenu(){
@@ -393,23 +516,23 @@ function toggleMenu(){
 bgBtn.onclick=toggleMenu;
 $$('#menu a').forEach(a=>a.addEventListener('click',()=>{if(menuOpen)toggleMenu()}));
 
-/* ── Hero entrance (only in-viewport .ab-rv elements) ── */
-const heroReveal=$$('.ab-rv').filter(el=>el.getBoundingClientRect().top<window.innerHeight);
-if(heroReveal.length){
-  gsap.from(heroReveal,{opacity:0,y:60,duration:1,ease:'power3.out',stagger:.12,delay:.15});
-}
+/* ── Hero entrance ── */
+gsap.from('.ab-hero-left .ab-rv',{opacity:0,y:50,duration:1,ease:'power3.out',stagger:.1,delay:.15});
+gsap.from('.ab-hero-right.ab-rv',{opacity:0,scale:.92,duration:1.2,ease:'power3.out',delay:.4});
+gsap.from('.scroll-hint.ab-rv',{opacity:0,y:16,duration:.8,ease:'power2.out',delay:.9});
 
-/* ── Pin-intro line reveal ── */
+/* ── Pin-line text reveal ── */
 $$('.pin-line span').forEach(el=>{
   gsap.to(el,{y:0,duration:1.1,ease:'power3.out',
     scrollTrigger:{trigger:el.closest('.pin-wrap'),start:'top 65%',toggleActions:'play none none reverse'}
   });
 });
 
-/* ── Generic scroll-reveal for below-fold .ab-rv ── */
+/* ── Scroll-reveal for below-fold elements ── */
 $$('.ab-rv').forEach(el=>{
-  if(el.getBoundingClientRect().top<=window.innerHeight)return; // already handled above
-  gsap.from(el,{opacity:0,y:48,duration:1,ease:'power3.out',
+  if(el.closest('.ab-hero'))return;
+  if(el.getBoundingClientRect().top<=window.innerHeight)return;
+  gsap.from(el,{opacity:0,y:44,duration:1,ease:'power3.out',
     scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none none'}
   });
 });
@@ -442,17 +565,17 @@ mm.add('(min-width:769px)',()=>{
     x:()=>-getW(),ease:'none',
     scrollTrigger:{
       trigger:stage,pin:true,scrub:1,
-      end:()=>'+='+(getW()+window.innerWidth*.1),
+      end:()=>'+='+(getW()+window.innerWidth*.08),
       invalidateOnRefresh:true
     }
   });
   return ()=>{gsap.set(track,{x:0})};
 });
 
-/* ── Manifesto word reveal — desktop pin, mobile simple scrub ── */
+/* ── Manifesto word reveal ── */
 (function(){
   const maniInner=$('#maniInner'),maniText=$('#maniText');
-  /* split to .w spans safely (handle existing element children too) */
+  /* safe word split */
   const nodes=[...maniText.childNodes];
   maniText.innerHTML='';
   nodes.forEach(n=>{
@@ -463,15 +586,14 @@ mm.add('(min-width:769px)',()=>{
         if(i<arr.length-1)maniText.appendChild(document.createTextNode(' '));
       });
     } else {
-      /* element node (strong, em, etc.): wrap its text in .w spans */
-      const el=n.cloneNode(true);
       const wrapper=document.createElement('span');wrapper.className='w';
-      wrapper.appendChild(el);maniText.appendChild(wrapper);
+      wrapper.appendChild(n.cloneNode(true));maniText.appendChild(wrapper);
     }
   });
   const words=[...maniText.querySelectorAll('.w')];
+
   mm.add('(min-width:769px)',()=>{
-    gsap.to(words,{opacity:1,stagger:.06,ease:'none',
+    gsap.to(words,{opacity:1,stagger:.07,ease:'none',
       scrollTrigger:{trigger:maniInner,pin:true,scrub:1,
         start:'top top',end:'+=200%',invalidateOnRefresh:true}
     });
