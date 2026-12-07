@@ -97,10 +97,12 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 .avail-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);flex-shrink:0;animation:blink 2s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
 
-/* service anchor nav */
-.srv-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
-.srv-nav a{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);transition:border-color .3s,color .3s,background .3s}
-.srv-nav a:hover{border-color:var(--fg);color:var(--fg)}
+/* service anchor sub-nav (sticky bar below main nav) */
+.srv-subnav{position:sticky;top:68px;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.srv-subnav::-webkit-scrollbar{display:none}
+.srv-subnav-inner{display:flex;align-items:center;gap:4px;padding:10px clamp(16px,calc(50vw - 620px + 24px),80px);width:max-content;min-width:100%}
+.srv-subnav a{display:inline-flex;align-items:center;white-space:nowrap;padding:7px 16px;border-radius:99px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);transition:color .3s,background .3s;flex-shrink:0}
+.srv-subnav a:hover,.srv-subnav a.active{color:var(--fg);background:var(--card)}
 
 /* ── PRICING PHILOSOPHY ── */
 .price-phil{padding:clamp(44px,6vw,80px)}
@@ -213,16 +215,20 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
     <div class="sv-rv">
       <span class="avail-note"><span class="avail-dot"></span>Only 2 onboarding slots open this month.</span>
     </div>
-    <nav class="srv-nav sv-rv" aria-label="Jump to service">
-      <a href="#social">01 · Social Media</a>
-      <a href="#content">02 · Content Creation</a>
-      <a href="#strategy">03 · Brand Strategy</a>
-      <a href="#web">04 · Web & Design</a>
-      <a href="#community">05 · Community & DMs</a>
-      <a href="#addons">06 · Add-ons</a>
-    </nav>
   </div>
 </header>
+
+<!-- sticky service sub-nav -->
+<div class="srv-subnav" aria-label="Jump to service">
+  <div class="srv-subnav-inner">
+    <a href="#social">01 · Social Media</a>
+    <a href="#content">02 · Content Creation</a>
+    <a href="#strategy">03 · Brand Strategy</a>
+    <a href="#web">04 · Web &amp; Design</a>
+    <a href="#community">05 · Community &amp; DMs</a>
+    <a href="#addons">06 · Add-ons</a>
+  </div>
+</div>
 
 <!-- ═══ PRICING PHILOSOPHY ═══ -->
 <div class="dark-box">
@@ -897,17 +903,32 @@ $$('.faq-item').forEach(item=>{
   });
 });
 
-/* ── Smooth scroll for anchor nav ── */
-$$('.srv-nav a').forEach(a=>{
+/* ── Smooth scroll + active highlight for service sub-nav ── */
+const subnavLinks=$$('.srv-subnav a');
+subnavLinks.forEach(a=>{
   a.addEventListener('click',e=>{
     const id=a.getAttribute('href');
     if(id.startsWith('#')){
       e.preventDefault();
       const target=document.querySelector(id);
-      if(target)lenis.scrollTo(target,{offset:-80,duration:1.4});
+      if(target)lenis.scrollTo(target,{offset:-120,duration:1.4});
     }
   });
 });
+
+/* highlight active section on scroll */
+const srvSections=['#social','#content','#strategy','#web','#community','#addons']
+  .map(id=>document.querySelector(id)).filter(Boolean);
+function updateSubnav(){
+  const scrollY=window.scrollY+140;
+  let current=srvSections[0];
+  srvSections.forEach(s=>{if(s.offsetTop<=scrollY)current=s;});
+  subnavLinks.forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+current.id);
+  });
+}
+window.addEventListener('scroll',updateSubnav,{passive:true});
+updateSubnav();
 
 /* ── Magnetic CTAs ── */
 $$('.cta').forEach(b=>{
