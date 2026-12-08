@@ -316,6 +316,35 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 #bf-path{position:fixed;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
 #bf{position:fixed;z-index:4;left:0;top:0;width:clamp(80px,10vw,140px);height:auto;pointer-events:none;will-change:transform;transform-origin:50% 50%;display:block}
 @media(prefers-reduced-motion:reduce){#bf{display:none!important}}
+
+/* ─── KINETIC MARQUEE SECTION ─── */
+.kk-outer{margin:0 clamp(16px,3vw,48px) clamp(64px,10vw,130px);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.kk-sec{position:relative;width:100%;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;background:var(--bg)}
+.kk-meta{position:absolute;z-index:30;top:clamp(16px,3vw,35px);left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);display:flex;justify-content:space-between;gap:15px;font:9px Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);pointer-events:none}
+.kk-lane{position:absolute;left:0;width:100%;overflow:visible;white-space:nowrap;pointer-events:none;will-change:transform}
+.kk-track{display:flex;width:max-content;align-items:center;will-change:transform}
+.kk-group{display:flex;flex-shrink:0;align-items:center;gap:clamp(18px,3vw,38px);padding-right:clamp(18px,3vw,38px)}
+.kk-item{display:flex;align-items:center;gap:clamp(15px,2.5vw,35px);font-size:clamp(34px,6vw,88px);font-weight:700;letter-spacing:-.075em;line-height:.9;text-transform:uppercase;color:var(--fg)}
+.kk-item.kk-outline{color:transparent;-webkit-text-stroke:1px var(--fg)}
+.kk-item.kk-pink{background:linear-gradient(100deg,#ff3d9a,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kk-item.kk-sm{font-size:clamp(24px,4vw,57px);font-weight:500;letter-spacing:-.06em}
+.kk-sym{background:linear-gradient(100deg,#ff3d9a,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:.55em}
+.kk-l1{top:13%;z-index:2}.kk-l2{top:30%;z-index:3}.kk-l3{top:70%;z-index:3}.kk-l4{top:87%;z-index:2}
+.kk-l5{top:50%;left:-25%;width:150%;z-index:1;transform:rotate(-8deg)}
+.kk-copy{position:absolute;z-index:20;left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:calc(100% - 32px);padding:clamp(16px,3vw,30px) clamp(12px,4vw,42px);background:var(--bg);text-align:center;pointer-events:none;transform-origin:center center;will-change:transform}
+.kk-copy h2{font-size:clamp(58px,13vw,185px);font-weight:500;line-height:.82;letter-spacing:-.095em;text-transform:uppercase;white-space:nowrap;margin:0}
+.kk-hline{display:block;overflow:hidden;padding:.04em .12em .1em}
+.kk-hline span{display:inline-block;will-change:transform}
+.kk-hline:nth-child(2){background:linear-gradient(100deg,#ff3d9a,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kk-cap{margin-top:clamp(12px,2vw,24px);font-size:clamp(7px,.7vw,9px);letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.kk-dot{position:absolute;z-index:22;left:50%;top:50%;width:7px;height:7px;border:1px solid #ff3d9a;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.kk-side{position:absolute;z-index:25;right:clamp(12px,3vw,40px);top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font-size:8px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase;pointer-events:none}
+.kk-prog{position:absolute;z-index:30;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,30px);height:2px;background:var(--line);overflow:hidden}
+.kk-bar{width:100%;height:100%;background:linear-gradient(90deg,#ff3d9a,#a855f7);transform:scaleX(0);transform-origin:left center}
+@media(max-width:900px){.kk-l1{top:17%}.kk-l2{top:32%}.kk-l3{top:68%}.kk-l4{top:83%}.kk-item{font-size:clamp(32px,7vw,65px)}.kk-item.kk-sm{font-size:clamp(22px,4.5vw,40px)}.kk-copy h2{font-size:clamp(60px,14vw,125px)}}
+@media(max-width:600px){.kk-sec{min-height:480px}.kk-l1{top:19%}.kk-l2{top:34%}.kk-l3{top:66%}.kk-l4{top:81%}.kk-item{font-size:42px}.kk-item.kk-sm{font-size:28px}.kk-l5 .kk-item{font-size:36px}.kk-copy{padding:20px 8px}.kk-copy h2{font-size:clamp(55px,16vw,96px);letter-spacing:-.09em}}
+@media(max-height:600px) and (min-width:601px){.kk-sec{min-height:480px}.kk-copy h2{font-size:clamp(60px,10vw,125px)}.kk-l1{top:12%}.kk-l2{top:27%}.kk-l3{top:73%}.kk-l4{top:88%}}
+/* ─── END KINETIC ─── */
 </style>
 </head>
 <body>
@@ -359,6 +388,89 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 <section style="padding-top:20px"><div class="wrap">
 <div class="mq"><div class="mt" id="mt"></div></div>
 <div class="stats"><div><b data-n="03" data-s="+">0</b><small>YEARS OF EXPERIENCE</small></div><div><b data-n="99" data-s="%">0</b><small>CLIENT SATISFACTION</small></div><div><b data-n="4" data-s="+">0</b><small>COUNTRIES SERVED</small></div><div><b>24/7</b><small>COMMUNITY CARE</small></div></div></div></section>
+
+
+<div class="kk-outer">
+<section class="kk-sec">
+  <div class="kk-meta">
+    <span>Social media management / 001</span>
+    <span>Scroll to interact &bull; Content Strategy</span>
+  </div>
+
+  <div class="kk-lane kk-l1">
+    <div class="kk-track">
+      <div class="kk-group">
+        <div class="kk-item">Instagram <span class="kk-sym">✳</span></div>
+        <div class="kk-item kk-outline">TikTok</div>
+        <div class="kk-item">LinkedIn <span class="kk-sym">✳</span></div>
+        <div class="kk-item kk-outline">Strategy</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kk-lane kk-l2">
+    <div class="kk-track">
+      <div class="kk-group">
+        <div class="kk-item kk-sm kk-pink">Beyond ordinary</div>
+        <div class="kk-item kk-sm">—</div>
+        <div class="kk-item kk-sm kk-outline">Beyond expected</div>
+        <div class="kk-item kk-sm">—</div>
+        <div class="kk-item kk-sm kk-pink">Beyond limits</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kk-lane kk-l3">
+    <div class="kk-track">
+      <div class="kk-group">
+        <div class="kk-item kk-outline">Create</div>
+        <div class="kk-item">Engage <span class="kk-sym">✳</span></div>
+        <div class="kk-item kk-outline">Convert</div>
+        <div class="kk-item">Grow <span class="kk-sym">✳</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kk-lane kk-l4">
+    <div class="kk-track">
+      <div class="kk-group">
+        <div class="kk-item kk-sm">Ideas into impact</div>
+        <div class="kk-item kk-sm kk-pink">✳</div>
+        <div class="kk-item kk-sm kk-outline">Content with purpose</div>
+        <div class="kk-item kk-sm kk-pink">✳</div>
+        <div class="kk-item kk-sm">Make it matter</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kk-lane kk-l5">
+    <div class="kk-track">
+      <div class="kk-group">
+        <div class="kk-item kk-outline">Scroll</div>
+        <div class="kk-item kk-pink">✳</div>
+        <div class="kk-item kk-outline">Stop</div>
+        <div class="kk-item kk-pink">✳</div>
+        <div class="kk-item kk-outline">Convert</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kk-copy" id="kkCopy">
+    <h2>
+      <span class="kk-hline"><span>Grow</span></span>
+      <span class="kk-hline"><span>Content.</span></span>
+    </h2>
+    <div class="kk-cap">Turn attention into revenue — 001</div>
+  </div>
+
+  <div class="kk-dot" id="kkDot"></div>
+  <div class="kk-side">Content that converts</div>
+
+  <div class="kk-prog">
+    <div class="kk-bar" id="kkBar"></div>
+  </div>
+</section>
+</div>
 
 <section id="work"><div class="wrap"><span class="pill">What we do</span>
 <h2>Everything you need to <span class="hl">turn followers</span><br>into customers.</h2><p class="lead">One team for strategy, content and community, so every post has a job: stop the scroll, build trust, drive the sale.</p>
@@ -1182,6 +1294,87 @@ ScrollTrigger.refresh();
   if(bf.readyState>=1)fly();
   window.addEventListener('resize',()=>{clearTimeout(rsTimer);rsTimer=setTimeout(fly,200)},{passive:true});
 })();
+
+/* ─── KINETIC MARQUEE JS ─── */
+(function(){
+  const kkLanes = [
+    {sel:'.kk-l1',speed:.55,dir:-1},
+    {sel:'.kk-l2',speed:.85,dir:1},
+    {sel:'.kk-l3',speed:.65,dir:-1},
+    {sel:'.kk-l4',speed:.95,dir:1},
+    {sel:'.kk-l5',speed:.4,dir:-1}
+  ];
+  const kkAnims=[];
+  kkLanes.forEach(ln=>{
+    const track=document.querySelector(ln.sel+' .kk-track');
+    if(!track)return;
+    const group=track.querySelector('.kk-group');
+    const clone=group.cloneNode(true);
+    clone.setAttribute('aria-hidden','true');
+    track.appendChild(clone);
+    const dist=group.offsetWidth;
+    const anim=gsap.fromTo(track,
+      {x:ln.dir===-1?0:-dist},
+      {x:ln.dir===-1?-dist:0,duration:dist/(70*ln.speed),ease:'none',repeat:-1}
+    );
+    kkAnims.push(anim);
+  });
+
+  gsap.set('.kk-hline span',{yPercent:120,rotate:4});
+  gsap.set('#kkDot',{scale:0,opacity:0});
+  gsap.set('.kk-meta',{opacity:0,y:-15});
+  gsap.set('.kk-side',{opacity:0});
+
+  const kkMaster=gsap.timeline({
+    scrollTrigger:{
+      trigger:'.kk-sec',start:'top top',end:'+=2600',scrub:1.2,pin:true,anticipatePin:1,
+      invalidateOnRefresh:true,
+      onUpdate:self=>{gsap.set('#kkBar',{scaleX:self.progress})}
+    }
+  });
+
+  kkMaster.to('.kk-meta',{opacity:1,y:0,duration:.5},0);
+  kkMaster.to('.kk-hline span',{yPercent:0,rotate:0,stagger:.15,duration:1,ease:'power4.out'},0);
+  kkMaster.to('#kkDot',{scale:1,opacity:1,duration:.5,ease:'back.out(2)'},.4);
+  kkMaster.to('.kk-side',{opacity:1,duration:.5},.6);
+
+  kkMaster.to('.kk-l1',{xPercent:-9,y:-30,rotation:-2,ease:'none'},.4);
+  kkMaster.to('.kk-l2',{xPercent:12,y:-15,rotation:2,ease:'none'},.4);
+  kkMaster.to('.kk-l3',{xPercent:-12,y:20,rotation:1.5,ease:'none'},.4);
+  kkMaster.to('.kk-l4',{xPercent:10,y:35,rotation:-2,ease:'none'},.4);
+
+  kkMaster.to('.kk-l5',{rotation:8,xPercent:12,scale:1.12,ease:'none'},1);
+  kkMaster.to('.kk-l1',{xPercent:16,rotation:3,ease:'none'},1);
+  kkMaster.to('.kk-l2',{xPercent:-15,rotation:-3,ease:'none'},1);
+
+  kkMaster.to('.kk-l1',{scale:.85,y:-75,opacity:.7,ease:'none'},1.7);
+  kkMaster.to('.kk-l2',{scale:1.15,y:30,ease:'none'},1.7);
+  kkMaster.to('.kk-l3',{scale:.9,y:80,opacity:.75,ease:'none'},1.7);
+  kkMaster.to('.kk-l4',{scale:1.1,y:-30,ease:'none'},1.7);
+  kkMaster.to('.kk-l5',{rotation:-8,scale:.9,xPercent:-8,ease:'none'},1.7);
+
+  kkMaster.to('#kkCopy',{scale:.88,ease:'none'},2.3);
+  kkMaster.to('.kk-cap',{opacity:0,y:-10,ease:'none'},2.3);
+  kkMaster.to('#kkDot',{scale:1.8,opacity:.35,ease:'none'},2.3);
+
+  kkMaster.to('.kk-l1',{xPercent:-22,y:-110,rotation:-5,scale:.75,opacity:.45,ease:'none'},3);
+  kkMaster.to('.kk-l2',{xPercent:24,y:-65,rotation:4,scale:.9,ease:'none'},3);
+  kkMaster.to('.kk-l3',{xPercent:-20,y:100,rotation:4,scale:.8,opacity:.5,ease:'none'},3);
+  kkMaster.to('.kk-l4',{xPercent:20,y:80,rotation:-4,scale:.85,ease:'none'},3);
+  kkMaster.to('.kk-l5',{rotation:0,xPercent:0,scale:1.15,ease:'none'},3);
+
+  ScrollTrigger.create({
+    trigger:'.kk-sec',start:'top bottom',end:'bottom top',
+    onUpdate:self=>{
+      const v=gsap.utils.clamp(-3,3,self.getVelocity()/1800);
+      kkAnims.forEach((a,i)=>a.timeScale(gsap.utils.clamp(.4,3.5,1+Math.abs(v)*(1.2+i*.12))));
+      gsap.to('.kk-lane',{skewX:v*2.5,duration:.35,overwrite:true,ease:'power2.out'});
+    },
+    onLeave:()=>kkAnims.forEach(a=>a.timeScale(1)),
+    onLeaveBack:()=>kkAnims.forEach(a=>a.timeScale(1))
+  });
+})();
+/* ─── END KINETIC JS ─── */
 </script>
 </body>
 </html>
