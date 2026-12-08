@@ -312,6 +312,31 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 .harvest-band .cta-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .harvest-avail{margin-top:20px;font-size:11px;letter-spacing:.1em;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:8px}
 .harvest-avail::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);display:inline-block;animation:blink 2s ease-in-out infinite}
+/* ── Kinetic marquee section ── */
+#kk-kinetic{position:relative;width:100%;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;background:#09090b}
+.kk-meta{position:absolute;z-index:30;top:clamp(16px,3vw,35px);left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);display:flex;justify-content:space-between;gap:15px;font:9px/1.4 'Courier New',monospace;letter-spacing:.12em;text-transform:uppercase;color:#9a9aa6;pointer-events:none}
+.kk-lane{position:absolute;left:0;width:100%;overflow:visible;white-space:nowrap;pointer-events:none;will-change:transform}
+.kk-track{display:flex;width:max-content;align-items:center;will-change:transform}
+.kk-group{display:flex;flex-shrink:0;align-items:center;gap:clamp(18px,3vw,38px);padding-right:clamp(18px,3vw,38px)}
+.kk-item{display:flex;align-items:center;gap:clamp(14px,2vw,32px);font-size:clamp(32px,5.5vw,82px);font-weight:700;letter-spacing:-.075em;line-height:.9;text-transform:uppercase;color:#f5f3ee}
+.kk-item.outline{color:transparent;-webkit-text-stroke:1px rgba(245,243,238,.35)}
+.kk-item.hl{background:linear-gradient(90deg,#ff3d9a,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kk-item.sm{font-size:clamp(22px,3.8vw,54px);font-weight:500;letter-spacing:-.06em}
+.kk-sym{background:linear-gradient(90deg,#ff3d9a,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:.55em}
+.kk-l1{top:13%;z-index:2}.kk-l2{top:30%;z-index:3}.kk-l3{top:70%;z-index:3}.kk-l4{top:87%;z-index:2}
+.kk-l5{top:50%;left:-25%;width:150%;z-index:1;transform:rotate(-8deg)}
+.kk-center{position:absolute;z-index:20;left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:calc(100% - 32px);padding:clamp(16px,3vw,30px) clamp(12px,4vw,42px);background:#09090b;text-align:center;pointer-events:none;transform-origin:center center;will-change:transform}
+.kk-center h2{font-size:clamp(52px,12vw,170px);font-weight:700;line-height:.82;letter-spacing:-.095em;text-transform:uppercase;white-space:nowrap}
+.kk-line{display:block;overflow:hidden;padding:.04em .12em .1em}
+.kk-line span{display:inline-block;will-change:transform;color:#f5f3ee}
+.kk-line.grad span{background:linear-gradient(90deg,#ff3d9a,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kk-caption{margin-top:clamp(10px,1.5vw,20px);font-size:clamp(7px,.65vw,9px);letter-spacing:.2em;color:#9a9aa6;text-transform:uppercase;font-family:'Courier New',monospace}
+.kk-dot{position:absolute;z-index:22;left:50%;top:50%;width:7px;height:7px;border:1px solid #a855f7;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.kk-side{position:absolute;z-index:25;right:clamp(12px,3vw,40px);top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font:8px 'Courier New',monospace;letter-spacing:.15em;color:#9a9aa6;text-transform:uppercase;pointer-events:none}
+.kk-pbar-wrap{position:absolute;z-index:30;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,30px);height:2px;background:rgba(245,243,238,.1);overflow:hidden}
+.kk-pbar{width:100%;height:100%;background:linear-gradient(90deg,#ff3d9a,#a855f7);transform:scaleX(0);transform-origin:left center}
+@media(max-width:900px){.kk-l1{top:17%}.kk-l2{top:32%}.kk-l3{top:68%}.kk-l4{top:83%}.kk-item{font-size:clamp(28px,6.5vw,60px)}.kk-item.sm{font-size:clamp(20px,4vw,38px)}.kk-center h2{font-size:clamp(55px,13vw,115px)}}
+@media(max-width:600px){#kk-kinetic{min-height:480px}.kk-l1{top:19%}.kk-l2{top:34%}.kk-l3{top:66%}.kk-l4{top:81%}.kk-item{font-size:38px}.kk-item.sm{font-size:26px}.kk-l5 .kk-item{font-size:32px}.kk-center{max-width:calc(100% - 24px);padding:20px 8px}.kk-center h2{font-size:clamp(48px,15vw,88px);letter-spacing:-.09em}.kk-caption{font-size:7px;letter-spacing:.12em}}
 /* butterfly */
 #bf-path{position:fixed;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
 #bf{position:fixed;z-index:4;left:0;top:0;width:clamp(80px,10vw,140px);height:auto;pointer-events:none;will-change:transform;transform-origin:50% 50%;display:block}
@@ -355,6 +380,80 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 <div class="face front"><img class="profile-photo" src="zoha.jpeg" alt="Zoha Khan"><span class="tag">Hover to flip ↻ · Zoha Khan</span></div>
 <div class="face back"><div><b data-n="3">0</b><small>+ Years experience</small></div><div><b data-n="60">0</b><small>+ Brands grown</small></div><div><b data-n="25">0</b><small>M+ Views created</small></div><div><b data-n="4">0</b><small>+ Countries</small></div></div></div></div>
 </div></header>
+
+<!-- ── Kinetic marquee section ── -->
+<section id="kk-kinetic">
+  <div class="kk-meta">
+    <span>Zoha Khan / Social Growth Studio · 001</span>
+    <span>Scroll to explore · GSAP</span>
+  </div>
+
+  <div class="kk-lane kk-l1">
+    <div class="kk-track"><div class="kk-group">
+      <div class="kk-item">Social Media <span class="kk-sym">✦</span></div>
+      <div class="kk-item outline">Content Strategy</div>
+      <div class="kk-item">Brand Growth <span class="kk-sym">✦</span></div>
+      <div class="kk-item outline">DM Sales</div>
+    </div></div>
+  </div>
+
+  <div class="kk-lane kk-l2">
+    <div class="kk-track"><div class="kk-group">
+      <div class="kk-item sm hl">Turn followers into buyers</div>
+      <div class="kk-item sm" style="color:#9a9aa6">—</div>
+      <div class="kk-item sm outline">Scroll-stopping content</div>
+      <div class="kk-item sm" style="color:#9a9aa6">—</div>
+      <div class="kk-item sm hl">Community that converts</div>
+    </div></div>
+  </div>
+
+  <div class="kk-lane kk-l3">
+    <div class="kk-track"><div class="kk-group">
+      <div class="kk-item outline">Instagram</div>
+      <div class="kk-item"><span class="kk-sym">✦</span></div>
+      <div class="kk-item outline">TikTok</div>
+      <div class="kk-item"><span class="kk-sym">✦</span></div>
+      <div class="kk-item outline">LinkedIn</div>
+      <div class="kk-item"><span class="kk-sym">✦</span></div>
+      <div class="kk-item outline">Pinterest</div>
+    </div></div>
+  </div>
+
+  <div class="kk-lane kk-l4">
+    <div class="kk-track"><div class="kk-group">
+      <div class="kk-item sm">Hook them</div>
+      <div class="kk-item sm hl">✦</div>
+      <div class="kk-item sm outline">Keep them</div>
+      <div class="kk-item sm hl">✦</div>
+      <div class="kk-item sm">Sell to them</div>
+      <div class="kk-item sm hl">✦</div>
+      <div class="kk-item sm outline">Scale with them</div>
+    </div></div>
+  </div>
+
+  <div class="kk-lane kk-l5">
+    <div class="kk-track"><div class="kk-group">
+      <div class="kk-item outline">Dubai</div>
+      <div class="kk-item hl">✦</div>
+      <div class="kk-item outline">Global Reach</div>
+      <div class="kk-item hl">✦</div>
+      <div class="kk-item outline">Results-first</div>
+      <div class="kk-item hl">✦</div>
+    </div></div>
+  </div>
+
+  <div class="kk-center">
+    <h2>
+      <span class="kk-line"><span>CONTENT</span></span>
+      <span class="kk-line grad"><span>THAT SELLS.</span></span>
+    </h2>
+    <div class="kk-caption">Strategy-led content that turns attention into revenue · Zoha Khan</div>
+  </div>
+
+  <div class="kk-dot"></div>
+  <div class="kk-side">Strategy · Content · Growth · 001</div>
+  <div class="kk-pbar-wrap"><div class="kk-pbar"></div></div>
+</section>
 
 <section style="padding-top:20px"><div class="wrap">
 <div class="mq"><div class="mt" id="mt"></div></div>
@@ -1103,6 +1202,84 @@ $$('.card,.price,.feat-m,.feat-stat,.feat-visual').forEach(c=>{
 
 /* recalculate all scroll positions after DOM manipulation (h2 word split) */
 ScrollTrigger.refresh();
+
+/* ── Kinetic marquee section ── */
+(function kkInit(){
+  const kkData=[
+    {sel:'.kk-l1',speed:.55,dir:-1},
+    {sel:'.kk-l2',speed:.85,dir:1},
+    {sel:'.kk-l3',speed:.65,dir:-1},
+    {sel:'.kk-l4',speed:.95,dir:1},
+    {sel:'.kk-l5',speed:.4, dir:-1}
+  ];
+  const kkA=[];
+  kkData.forEach(lane=>{
+    const track=document.querySelector(lane.sel+' .kk-track');
+    if(!track)return;
+    const group=track.querySelector('.kk-group');
+    const clone=group.cloneNode(true);clone.setAttribute('aria-hidden','true');track.appendChild(clone);
+    const dist=group.offsetWidth;
+    const a=gsap.fromTo(track,
+      {x:lane.dir===-1?0:-dist},
+      {x:lane.dir===-1?-dist:0,duration:dist/(70*lane.speed),ease:'none',repeat:-1}
+    );
+    kkA.push(a);
+  });
+
+  gsap.set('.kk-line span',{yPercent:120,rotate:4});
+  gsap.set('.kk-dot',{scale:0,opacity:0});
+  gsap.set('.kk-meta',{opacity:0,y:-15});
+  gsap.set('.kk-side',{opacity:0});
+
+  const kkM=gsap.timeline({scrollTrigger:{
+    trigger:'#kk-kinetic',start:'top top',end:'+=2600',
+    scrub:1.2,pin:true,anticipatePin:1,invalidateOnRefresh:true,
+    onUpdate:s=>gsap.set('.kk-pbar',{scaleX:s.progress})
+  }});
+
+  /* intro */
+  kkM.to('.kk-meta',{opacity:1,y:0,duration:.5},0);
+  kkM.to('.kk-line span',{yPercent:0,rotate:0,stagger:.15,duration:1,ease:'power4.out'},0);
+  kkM.to('.kk-dot',{scale:1,opacity:1,duration:.5,ease:'back.out(2)'},.4);
+  kkM.to('.kk-side',{opacity:1,duration:.5},.6);
+  /* phase 1 */
+  kkM.to('.kk-l1',{xPercent:-9,y:-30,rotation:-2,ease:'none'},.4);
+  kkM.to('.kk-l2',{xPercent:12,y:-15,rotation:2,ease:'none'},.4);
+  kkM.to('.kk-l3',{xPercent:-12,y:20,rotation:1.5,ease:'none'},.4);
+  kkM.to('.kk-l4',{xPercent:10,y:35,rotation:-2,ease:'none'},.4);
+  /* phase 2 */
+  kkM.to('.kk-l5',{rotation:8,xPercent:12,scale:1.12,ease:'none'},1);
+  kkM.to('.kk-l1',{xPercent:16,rotation:3,ease:'none'},1);
+  kkM.to('.kk-l2',{xPercent:-15,rotation:-3,ease:'none'},1);
+  /* phase 3 */
+  kkM.to('.kk-l1',{scale:.85,y:-75,opacity:.7,ease:'none'},1.7);
+  kkM.to('.kk-l2',{scale:1.15,y:30,ease:'none'},1.7);
+  kkM.to('.kk-l3',{scale:.9,y:80,opacity:.75,ease:'none'},1.7);
+  kkM.to('.kk-l4',{scale:1.1,y:-30,ease:'none'},1.7);
+  kkM.to('.kk-l5',{rotation:-8,scale:.9,xPercent:-8,ease:'none'},1.7);
+  /* phase 4 */
+  kkM.to('.kk-center',{scale:.88,ease:'none'},2.3);
+  kkM.to('.kk-caption',{opacity:0,y:-10,ease:'none'},2.3);
+  kkM.to('.kk-dot',{scale:1.8,opacity:.35,ease:'none'},2.3);
+  /* phase 5 */
+  kkM.to('.kk-l1',{xPercent:-22,y:-110,rotation:-5,scale:.75,opacity:.45,ease:'none'},3);
+  kkM.to('.kk-l2',{xPercent:24,y:-65,rotation:4,scale:.9,ease:'none'},3);
+  kkM.to('.kk-l3',{xPercent:-20,y:100,rotation:4,scale:.8,opacity:.5,ease:'none'},3);
+  kkM.to('.kk-l4',{xPercent:20,y:80,rotation:-4,scale:.85,ease:'none'},3);
+  kkM.to('.kk-l5',{rotation:0,xPercent:0,scale:1.15,ease:'none'},3);
+
+  /* velocity skew */
+  ScrollTrigger.create({
+    trigger:'#kk-kinetic',start:'top bottom',end:'bottom top',
+    onUpdate(self){
+      const v=gsap.utils.clamp(-3,3,self.getVelocity()/1800);
+      kkA.forEach((a,i)=>a.timeScale(gsap.utils.clamp(.4,3.5,1+Math.abs(v)*(1.2+i*.12))));
+      gsap.to('.kk-lane',{skewX:v*2.5,duration:.35,overwrite:true,ease:'power2.out'});
+    },
+    onLeave:()=>kkA.forEach(a=>a.timeScale(1)),
+    onLeaveBack:()=>kkA.forEach(a=>a.timeScale(1))
+  });
+})();
 
 /* ── Philosophy quotes slider ── */
 (function(){
