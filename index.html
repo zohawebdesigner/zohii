@@ -275,6 +275,43 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 .faq-layout{display:grid;grid-template-columns:minmax(0,900px) auto;justify-content:space-between;gap:40px;align-items:start;margin-top:40px}.faq-layout .faq{margin-top:0}
 .faq-art{position:sticky;top:130px}.faq-art img{display:block;width:clamp(220px,26vw,360px);height:auto;will-change:transform}
 @media(max-width:1023px){.faq-art{display:none}}
+/* featured case study */
+.feat-cs{display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(32px,5vw,72px);align-items:start;margin-top:clamp(36px,5vw,60px)}
+.feat-cs-brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.feat-cs blockquote{font-size:clamp(15px,1.4vw,19px);font-weight:300;line-height:1.6;color:var(--mut);font-style:italic;padding-left:20px;border-left:2px solid;border-image:var(--g) 1;margin-top:24px}
+.feat-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.feat-m{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 14px;text-align:center}
+.feat-m b{display:block;font-size:clamp(22px,2.5vw,34px);font-weight:500;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.feat-m small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:5px}
+.feat-visual{background:var(--card);border:1px solid var(--line);border-radius:clamp(18px,2.5vw,32px);padding:clamp(24px,3.5vw,44px)}
+.feat-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.feat-stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.feat-stat b{display:block;font-size:clamp(20px,2vw,28px);font-weight:500;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.feat-stat small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.feat-web-note{margin-top:clamp(28px,4vw,48px);display:flex;align-items:center;gap:14px;font-size:clamp(14px,1.3vw,17px);font-weight:200;color:var(--mut)}
+.feat-web-note a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:768px){.feat-cs{grid-template-columns:1fr}.feat-metrics{grid-template-columns:1fr 1fr 1fr}}
+/* philosophy quotes */
+.qs-wrap{margin-top:clamp(32px,5vw,56px)}
+.qs-track-outer{overflow:hidden}
+.qs-track{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.qs-slide{flex:0 0 100%;min-width:0}
+.qs-q{font-size:clamp(20px,2.6vw,38px);font-weight:300;line-height:1.38;letter-spacing:-.02em;max-width:960px;color:#f5f3ee}
+.qs-attr{margin-top:16px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a9aa6}
+.qs-nav{display:flex;align-items:center;gap:12px;margin-top:36px}
+.qs-btn{width:44px;height:44px;border-radius:50%;border:1px solid #26262c;background:transparent;cursor:pointer;display:grid;place-items:center;font-size:16px;color:#f5f3ee;transition:background .3s,border-color .3s;font-family:Poppins,sans-serif}
+.qs-btn:hover{background:var(--g);border-color:transparent}
+.qs-dots{display:flex;gap:7px;margin-left:4px}
+.qs-dot{width:6px;height:6px;border-radius:50%;background:#26262c;cursor:pointer;transition:background .3s,transform .3s}
+.qs-dot.on{background:#a855f7;transform:scale(1.5)}
+.qs-counter{margin-left:auto;font-size:11px;letter-spacing:.12em;color:#9a9aa6}
+/* final cta band */
+.harvest-band{text-align:center;padding:clamp(72px,10vw,140px) 0}
+.harvest-band h2{font-size:clamp(30px,4.8vw,74px);font-weight:600;letter-spacing:-.04em;line-height:1.03}
+.harvest-band .lead{margin:20px auto 36px;text-align:center}
+.harvest-band .cta-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.harvest-avail{margin-top:20px;font-size:11px;letter-spacing:.1em;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:8px}
+.harvest-avail::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);display:inline-block;animation:blink 2s ease-in-out infinite}
 /* butterfly */
 #bf-path{position:fixed;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
 #bf{position:fixed;z-index:4;left:0;top:0;width:clamp(80px,10vw,140px);height:auto;pointer-events:none;will-change:transform;transform-origin:50% 50%;display:block}
@@ -345,6 +382,42 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 <h2>Proof, <span class="hl">not promises.</span></h2><p class="lead">Websites, Reels and carousels built to convert. Tap any piece to see how it works.</p>
 <div class="pf-wrap clamped" id="pfWrap"><div id="pf"></div><div class="pf-more"><button class="cta" id="pfMore" type="button"><span>VIEW MORE</span><span>↓</span></button></div></div></div></section>
 
+<!-- ═══ FEATURED WORK ═══ -->
+<section id="featured-work"><div class="wrap">
+<span class="pill rv">Featured Work</span>
+<div class="feat-cs">
+  <div class="rv">
+    <p class="feat-cs-brand">Fashion · Instagram · 90 days</p>
+    <h2 style="margin-top:10px">Nour Studio — <span class="hl">1.2M views in 90 days.</span></h2>
+    <p class="lead">The product was exceptional. The Instagram was invisible. We rebuilt the content strategy from zero — sharp visual identity, hook frameworks and a posting rhythm designed to sell, not just show.</p>
+    <blockquote>"Within 3 months we went from 800 views per Reel to 200K+ consistently. Zoha's strategy is the reason we sold out twice this season."</blockquote>
+    <div class="feat-metrics">
+      <div class="feat-m"><b>1.2M</b><small>Views (90d)</small></div>
+      <div class="feat-m"><b>+340%</b><small>Profile visits</small></div>
+      <div class="feat-m"><b>2×</b><small>Sold out</small></div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+      <a class="cta sm" href="#portfolio"><span>SEE ALL WORK</span><span>→</span></a>
+      <a class="cta-ghost" href="services.html#social">Social Media Packages</a>
+    </div>
+    <p class="feat-web-note rv">Need a site that converts too? <a href="services.html#web">Explore our web packages →</a></p>
+  </div>
+  <div class="feat-visual rv">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <span class="pill">Instagram · Reels</span>
+      <span style="font-size:11px;color:var(--mut)">90 days</span>
+    </div>
+    <div class="feat-stat-grid">
+      <div class="feat-stat"><b>1.2M</b><small>Total views</small></div>
+      <div class="feat-stat"><b>+340%</b><small>Profile visits</small></div>
+      <div class="feat-stat"><b>58K</b><small>Accounts reached</small></div>
+      <div class="feat-stat"><b>+91%</b><small>Link taps</small></div>
+    </div>
+    <p style="font-size:12px;color:var(--mut);margin-top:18px;line-height:1.65">Services delivered: Brand strategy · Reels content · Caption writing · Community management · Monthly reporting</p>
+  </div>
+</div>
+</div></section>
+
 <section id="cases"><div class="wrap"><span class="pill">Our Results</span>
 <h2>Results that show up <span class="hl">in the numbers.</span></h2><p class="lead">See how the same proven playbook performs across fashion, coaching and food brands.</p>
 <div class="grid">
@@ -376,6 +449,37 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 
 <section><div class="wrap"><span class="pill">Philosophy</span><p class="mani" id="mani" style="margin-top:24px">Followers are noise. We build attention that turns into <b class="hl">customers</b>, community that turns into <b class="hl">loyalty</b>, and content that pays for itself.</p></div></section>
 
+<!-- ═══ PHILOSOPHY QUOTES ═══ -->
+<section class="dark-box"><div class="wrap">
+<span class="pill rv" style="border-color:#26262c;color:#9a9aa6">Our philosophy</span>
+<div class="qs-wrap rv" id="qsWrap">
+  <div class="qs-track-outer"><div class="qs-track" id="qsTrack">
+    <div class="qs-slide">
+      <p class="qs-q">"Followers are noise. Sales are the signal. We don't chase numbers — we build <span class="hl">systems that convert</span>."</p>
+      <p class="qs-attr">On strategy · Zoha Khan</p>
+    </div>
+    <div class="qs-slide">
+      <p class="qs-q">"Every scroll-stop is a promise. Every <span class="hl">save is trust earned.</span> Every DM is a conversation worth having."</p>
+      <p class="qs-attr">On content · Zoha Khan</p>
+    </div>
+    <div class="qs-slide">
+      <p class="qs-q">"Beautiful content that doesn't convert is decoration. Conversion without beauty is forgettable. We build <span class="hl">both, from day one.</span>"</p>
+      <p class="qs-attr">On creative · Zoha Khan</p>
+    </div>
+    <div class="qs-slide">
+      <p class="qs-q">"Your audience isn't asleep. They're waiting for a brand <span class="hl">worth following.</span> That's exactly what we build."</p>
+      <p class="qs-attr">On community · Zoha Khan</p>
+    </div>
+  </div></div>
+  <div class="qs-nav">
+    <button class="qs-btn" id="qsPrev" aria-label="Previous">←</button>
+    <button class="qs-btn" id="qsNext" aria-label="Next">→</button>
+    <div class="qs-dots" id="qsDots"></div>
+    <span class="qs-counter" id="qsCounter">1 / 4</span>
+  </div>
+</div>
+</div></section>
+
 <section id="process"><div class="wrap"><span class="pill">How it works</span>
 <h2>From audit to <span class="hl">growth engine.</span></h2>
 <div class="proc"><div class="pl"><b id="plb"></b></div>
@@ -391,6 +495,18 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 <div class="fq"><h4>Do you create the content too?<i>+</i></h4><div><p>Yes. Strategy, design, scripts and editing are all handled in-house, so you never have to juggle freelancers.</p></div></div>
 <div class="fq"><h4>Which platforms do you manage?<i>+</i></h4><div><p>Instagram, TikTok, LinkedIn, YouTube Shorts and Pinterest, all managed from one plan.</p></div></div>
 <div class="fq"><h4>Is the audit really free?<i>+</i></h4><div><p>100%. No card, no obligation. You get actionable ideas you can use whether or not we work together.</p></div></div></div><div class="faq-art"><img id="faqImg" src="Glowing Neon Purple Cube.png" alt="Glowing neon purple cube" width="360" height="360"></div></div></div></section>
+
+<!-- ═══ FINAL CTA BAND ═══ -->
+<section class="harvest-band rv"><div class="wrap">
+  <span class="pill">Limited spots · 3 this month</span>
+  <h2 style="margin-top:18px">Ready to <span class="hl">go viral?</span><br>Your growth starts now.</h2>
+  <p class="lead">We take on a small number of brands each month so every client gets our full attention. Book a free audit — no pitch deck, no pressure. Just an honest look at your brand and 5 wins you can use right away.</p>
+  <div class="cta-row">
+    <button class="cta" data-audit><span>BOOK A FREE AUDIT</span><span>→</span></button>
+    <a class="cta-ghost" href="services.html">View All Packages</a>
+  </div>
+  <p class="harvest-avail">Only 3 onboarding slots open this month.</p>
+</div></section>
 
 <section id="contact"><div class="wrap"><div class="cf">
 <div><span class="pill">Free · No strings</span><h2>Get your free <span class="hl">growth audit.</span></h2><p class="lead">Tell us about your brand. Within 48 hours you'll get a personal review of your profile and 5 quick wins you can use right away.</p>
@@ -785,6 +901,35 @@ gsap.to('#faqImg',{rotation:360,ease:'none',scrollTrigger:{trigger:'.faq-layout'
 /* team card tilt (if ever visited) */
 $$('.mem').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(c,{rotateY:x*10,rotateX:-y*10,transformPerspective:900,duration:.4})});c.addEventListener('mouseleave',()=>gsap.to(c,{rotateX:0,rotateY:0,duration:.8,ease:'elastic.out(1,.4)'}))});
 gsap.set('#wipe',{yPercent:100});
+
+/* ── Philosophy quotes slider ── */
+(function(){
+  const track=document.querySelector('#qsTrack');
+  const dotsWrap=document.querySelector('#qsDots');
+  const counter=document.querySelector('#qsCounter');
+  if(!track)return;
+  const slides=[...track.querySelectorAll('.qs-slide')];
+  let cur=0;
+  slides.forEach((_,i)=>{
+    const d=document.createElement('button');
+    d.className='qs-dot'+(i===0?' on':'');
+    d.setAttribute('aria-label','Quote '+(i+1));
+    d.onclick=()=>go(i);
+    dotsWrap.appendChild(d);
+  });
+  function go(n){
+    cur=(n+slides.length)%slides.length;
+    track.style.transform=`translateX(${-cur*100}%)`;
+    dotsWrap.querySelectorAll('.qs-dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+    if(counter)counter.textContent=(cur+1)+' / '+slides.length;
+  }
+  document.querySelector('#qsNext').onclick=()=>go(cur+1);
+  document.querySelector('#qsPrev').onclick=()=>go(cur-1);
+  /* auto-advance every 6s */
+  let timer=setInterval(()=>go(cur+1),6000);
+  track.closest('section').addEventListener('mouseenter',()=>clearInterval(timer));
+  track.closest('section').addEventListener('mouseleave',()=>{timer=setInterval(()=>go(cur+1),6000)});
+})();
 
 /* ── Butterfly flight ── */
 (function(){
