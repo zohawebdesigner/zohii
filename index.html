@@ -1111,7 +1111,7 @@ advMM.add('(min-width:769px)',()=>{
   );
   /* Services cards – cascade (no rotation — CSS hover uses transform) */
   gsap.from('.sv-card',{
-    y:80,opacity:0,scale:.88,stagger:.08,duration:1.05,ease:'power3.out',overwrite:true,
+    y:80,opacity:0,stagger:.08,duration:1.05,ease:'power3.out',overwrite:true,
     scrollTrigger:{trigger:'.sv-grid',start:'top 82%'}
   });
 
@@ -1160,7 +1160,7 @@ advMM.add('(min-width:769px)',()=>{
 
   /* Pricing – staggered zoom spring (no y offset to avoid section overflow) */
   gsap.from('.price',{
-    scale:.82,opacity:0,stagger:.12,duration:1.1,ease:'back.out(1.6)',overwrite:true,
+    opacity:0,stagger:.12,duration:1.1,ease:'back.out(1.6)',overwrite:true,
     scrollTrigger:{trigger:'.pr-pk',start:'top 82%'}
   });
 
@@ -1204,7 +1204,7 @@ advMM.add('(min-width:769px)',()=>{
 });
 
 /* ── All devices: 3D card tilt on hover ── */
-$$('.card,.price,.feat-m,.feat-stat,.feat-visual').forEach(c=>{
+$$('.card,.feat-m,.feat-stat,.feat-visual').forEach(c=>{
   c.style.willChange='transform';
   c.addEventListener('mousemove',e=>{
     const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
