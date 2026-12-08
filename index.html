@@ -1363,15 +1363,21 @@ ScrollTrigger.refresh();
   kkMaster.to('.kk-l4',{xPercent:20,y:80,rotation:-4,scale:.85,ease:'none'},3);
   kkMaster.to('.kk-l5',{rotation:0,xPercent:0,scale:1.15,ease:'none'},3);
 
+  let _kkVT;
   ScrollTrigger.create({
-    trigger:'.kk-sec',start:'top bottom',end:'bottom top',
+    trigger:'body',start:0,end:'max',
     onUpdate:self=>{
-      const v=gsap.utils.clamp(-3,3,self.getVelocity()/1800);
+      const raw=self.getVelocity();
+      if(Math.abs(raw)<15)return;
+      const v=gsap.utils.clamp(-3,3,raw/1800);
       kkAnims.forEach((a,i)=>a.timeScale(gsap.utils.clamp(.4,3.5,1+Math.abs(v)*(1.2+i*.12))));
       gsap.to('.kk-lane',{skewX:v*2.5,duration:.35,overwrite:true,ease:'power2.out'});
-    },
-    onLeave:()=>kkAnims.forEach(a=>a.timeScale(1)),
-    onLeaveBack:()=>kkAnims.forEach(a=>a.timeScale(1))
+      clearTimeout(_kkVT);
+      _kkVT=setTimeout(()=>{
+        kkAnims.forEach(a=>gsap.to(a,{timeScale:1,duration:.9,ease:'power2.out'}));
+        gsap.to('.kk-lane',{skewX:0,duration:.6,overwrite:true,ease:'power2.out'});
+      },550);
+    }
   });
 })();
 /* ─── END KINETIC JS ─── */
