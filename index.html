@@ -318,28 +318,28 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 @media(prefers-reduced-motion:reduce){#bf{display:none!important}}
 
 /* ─── KINETIC MARQUEE SECTION ─── */
-.kk-outer{margin:0 clamp(16px,3vw,48px) clamp(64px,10vw,130px);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
-.kk-sec{position:relative;width:100%;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;background:var(--bg)}
-.kk-meta{position:absolute;z-index:30;top:clamp(16px,3vw,35px);left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);display:flex;justify-content:space-between;gap:15px;font:9px Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);pointer-events:none}
+.kk-outer{margin:0 clamp(16px,3vw,48px) clamp(64px,10vw,130px);border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.07)}
+.kk-sec{position:relative;width:100%;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;background:#0c0c0e}
+.kk-meta{position:absolute;z-index:30;top:clamp(16px,3vw,35px);left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);display:flex;justify-content:space-between;gap:15px;font:9px Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#555;pointer-events:none}
 .kk-lane{position:absolute;left:0;width:100%;overflow:visible;white-space:nowrap;pointer-events:none;will-change:transform}
 .kk-track{display:flex;width:max-content;align-items:center;will-change:transform}
 .kk-group{display:flex;flex-shrink:0;align-items:center;gap:clamp(18px,3vw,38px);padding-right:clamp(18px,3vw,38px)}
-.kk-item{display:flex;align-items:center;gap:clamp(15px,2.5vw,35px);font-size:clamp(34px,6vw,88px);font-weight:700;letter-spacing:-.075em;line-height:.9;text-transform:uppercase;color:var(--fg)}
-.kk-item.kk-outline{color:transparent;-webkit-text-stroke:1px var(--fg)}
+.kk-item{display:flex;align-items:center;gap:clamp(15px,2.5vw,35px);font-size:clamp(34px,6vw,88px);font-weight:700;letter-spacing:-.075em;line-height:.9;text-transform:uppercase;color:#e8e4de}
+.kk-item.kk-outline{color:transparent;-webkit-text-stroke:1px #e8e4de}
 .kk-item.kk-pink{background:linear-gradient(100deg,#ff3d9a,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kk-item.kk-sm{font-size:clamp(24px,4vw,57px);font-weight:500;letter-spacing:-.06em}
 .kk-sym{background:linear-gradient(100deg,#ff3d9a,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:.55em}
-.kk-l1{top:13%;z-index:2}.kk-l2{top:30%;z-index:3}.kk-l3{top:70%;z-index:3}.kk-l4{top:87%;z-index:2}
-.kk-l5{top:50%;left:-25%;width:150%;z-index:1;transform:rotate(-8deg)}
-.kk-copy{position:absolute;z-index:20;left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:calc(100% - 32px);padding:clamp(16px,3vw,30px) clamp(12px,4vw,42px);background:var(--bg);text-align:center;pointer-events:none;transform-origin:center center;will-change:transform}
-.kk-copy h2{font-size:clamp(32px,6vw,96px);font-weight:900;line-height:.9;letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap;margin:0}
+.kk-l1{top:13%;z-index:2;opacity:.18}.kk-l2{top:30%;z-index:3}.kk-l3{top:70%;z-index:3;opacity:.35}.kk-l4{top:87%;z-index:2}
+.kk-l5{top:50%;left:-25%;width:150%;z-index:1;transform:rotate(-8deg);opacity:.1}
+.kk-copy{position:absolute;z-index:20;left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:calc(100% - 32px);padding:clamp(16px,3vw,30px) clamp(12px,4vw,42px);background:#0c0c0e;text-align:center;pointer-events:none;transform-origin:center center;will-change:transform}
+.kk-copy h2{font-size:clamp(32px,6vw,96px);font-weight:900;line-height:.9;letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap;margin:0;color:#f0ede8}
 .kk-hline{display:block;overflow:hidden;padding:.04em .12em .1em}
 .kk-hline span{display:inline-block;will-change:transform}
 .kk-hline:nth-child(2){background:linear-gradient(100deg,#ff3d9a,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
-.kk-cap{margin-top:clamp(12px,2vw,24px);font-size:clamp(7px,.7vw,9px);letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.kk-cap{margin-top:clamp(12px,2vw,24px);font-size:clamp(7px,.7vw,9px);letter-spacing:.2em;color:#555;text-transform:uppercase}
 .kk-dot{position:absolute;z-index:22;left:50%;top:50%;width:7px;height:7px;border:1px solid #ff3d9a;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-.kk-side{position:absolute;z-index:25;right:clamp(12px,3vw,40px);top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font-size:8px;letter-spacing:.15em;color:var(--mut);text-transform:uppercase;pointer-events:none}
-.kk-prog{position:absolute;z-index:30;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,30px);height:2px;background:var(--line);overflow:hidden}
+.kk-side{position:absolute;z-index:25;right:clamp(12px,3vw,40px);top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font-size:8px;letter-spacing:.15em;color:#444;text-transform:uppercase;pointer-events:none}
+.kk-prog{position:absolute;z-index:30;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,30px);height:2px;background:rgba(255,255,255,.1);overflow:hidden}
 .kk-bar{width:100%;height:100%;background:linear-gradient(90deg,#ff3d9a,#a855f7);transform:scaleX(0);transform-origin:left center}
 @media(max-width:900px){.kk-l1{top:17%}.kk-l2{top:32%}.kk-l3{top:68%}.kk-l4{top:83%}.kk-item{font-size:clamp(32px,7vw,65px)}.kk-item.kk-sm{font-size:clamp(22px,4.5vw,40px)}.kk-copy h2{font-size:clamp(28px,6vw,80px)}}
 @media(max-width:600px){.kk-sec{min-height:480px}.kk-l1{top:19%}.kk-l2{top:34%}.kk-l3{top:66%}.kk-l4{top:81%}.kk-item{font-size:42px}.kk-item.kk-sm{font-size:28px}.kk-l5 .kk-item{font-size:36px}.kk-copy{padding:20px 8px}.kk-copy h2{font-size:clamp(24px,7vw,56px)}}
@@ -1364,20 +1364,17 @@ ScrollTrigger.refresh();
   kkMaster.to('.kk-l5',{rotation:0,xPercent:0,scale:1.15,ease:'none'},3);
 
   let _kkVT;
-  ScrollTrigger.create({
-    trigger:'body',start:0,end:'max',
-    onUpdate:self=>{
-      const raw=self.getVelocity();
-      if(Math.abs(raw)<15)return;
-      const v=gsap.utils.clamp(-3,3,raw/1800);
-      kkAnims.forEach((a,i)=>a.timeScale(gsap.utils.clamp(.4,3.5,1+Math.abs(v)*(1.2+i*.12))));
-      gsap.to('.kk-lane',{skewX:v*2.5,duration:.35,overwrite:true,ease:'power2.out'});
-      clearTimeout(_kkVT);
-      _kkVT=setTimeout(()=>{
-        kkAnims.forEach(a=>gsap.to(a,{timeScale:1,duration:.9,ease:'power2.out'}));
-        gsap.to('.kk-lane',{skewX:0,duration:.6,overwrite:true,ease:'power2.out'});
-      },550);
-    }
+  lenis.on('scroll',({velocity})=>{
+    const spd=Math.abs(velocity);
+    if(spd<0.08)return;
+    const v=gsap.utils.clamp(-4,4,velocity*0.55);
+    kkAnims.forEach((a,i)=>a.timeScale(gsap.utils.clamp(.4,5,1+spd*(0.9+i*.1))));
+    gsap.to('.kk-lane',{skewX:v*1.8,duration:.3,overwrite:true,ease:'power2.out'});
+    clearTimeout(_kkVT);
+    _kkVT=setTimeout(()=>{
+      kkAnims.forEach(a=>gsap.to(a,{timeScale:1,duration:.9,ease:'power2.out'}));
+      gsap.to('.kk-lane',{skewX:0,duration:.6,overwrite:true,ease:'power2.out'});
+    },520);
   });
 })();
 /* ─── END KINETIC JS ─── */
