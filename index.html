@@ -902,6 +902,199 @@ gsap.to('#faqImg',{rotation:360,ease:'none',scrollTrigger:{trigger:'.faq-layout'
 $$('.mem').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(c,{rotateY:x*10,rotateX:-y*10,transformPerspective:900,duration:.4})});c.addEventListener('mouseleave',()=>gsap.to(c,{rotateX:0,rotateY:0,duration:.8,ease:'elastic.out(1,.4)'}))});
 gsap.set('#wipe',{yPercent:100});
 
+/* ══════════════════════════════════════════════════════════
+   ADVANCED ANIMATIONS
+══════════════════════════════════════════════════════════ */
+
+/* ── Scroll progress bar ── */
+(()=>{
+  const bar=document.createElement('div');
+  bar.style.cssText='position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#ff3d9a,#a855f7);z-index:200;pointer-events:none';
+  document.body.appendChild(bar);
+  ScrollTrigger.create({trigger:'body',start:0,end:'max',onUpdate:s=>{bar.style.width=(s.progress*100)+'%'}});
+})();
+
+/* ── Custom cursor (pointer devices only) ── */
+if(window.matchMedia('(pointer:fine)').matches){
+  const dot=document.createElement('div');
+  const ring=document.createElement('div');
+  dot.style.cssText='position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#ff3d9a,#a855f7);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s';
+  ring.style.cssText='position:fixed;top:0;left:0;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(168,85,247,.45);pointer-events:none;z-index:9998;transform:translate(-50%,-50%)';
+  document.body.appendChild(dot);document.body.appendChild(ring);
+  document.addEventListener('mousemove',e=>{
+    gsap.to(dot,{left:e.clientX,top:e.clientY,duration:.08,overwrite:true});
+    gsap.to(ring,{left:e.clientX,top:e.clientY,duration:.38,ease:'power1.out',overwrite:true});
+  });
+  document.addEventListener('mouseover',e=>{
+    if(e.target.closest('a,button,.cta,.cta-ghost,.card,.chip,.flip,.fq,.soc')){
+      gsap.to(dot,{width:16,height:16,duration:.25});
+      gsap.to(ring,{scale:1.6,borderColor:'#a855f7',duration:.3});
+    }
+  });
+  document.addEventListener('mouseout',e=>{
+    if(e.target.closest('a,button,.cta,.cta-ghost,.card,.chip,.flip,.fq,.soc')){
+      gsap.to(dot,{width:10,height:10,duration:.25});
+      gsap.to(ring,{scale:1,borderColor:'rgba(168,85,247,.45)',duration:.3});
+    }
+  });
+}
+
+/* ── h2 word-by-word reveal ── */
+$$('section h2, .dark-box h2').forEach(h2=>{
+  const nodes=[...h2.childNodes];
+  h2.innerHTML='';
+  nodes.forEach(n=>{
+    if(n.nodeType===3){
+      n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{
+        const outer=document.createElement('span');
+        outer.style.cssText='display:inline-block;overflow:hidden;vertical-align:bottom';
+        const inner=document.createElement('span');
+        inner.style.display='inline-block';
+        inner.textContent=w;
+        outer.appendChild(inner);h2.appendChild(outer);h2.appendChild(document.createTextNode(' '));
+      });
+    } else if(n.nodeName==='BR'){
+      h2.appendChild(n.cloneNode());
+    } else {
+      const outer=document.createElement('span');
+      outer.style.cssText='display:inline-block;overflow:hidden;vertical-align:bottom';
+      const inner=document.createElement('span');
+      inner.style.display='inline-block';
+      inner.appendChild(n.cloneNode(true));
+      outer.appendChild(inner);h2.appendChild(outer);h2.appendChild(document.createTextNode(' '));
+    }
+  });
+  gsap.from(h2.querySelectorAll('span > span'),{
+    y:'115%',opacity:0,stagger:.045,duration:.85,ease:'power3.out',
+    scrollTrigger:{trigger:h2,start:'top 88%'}
+  });
+});
+
+const advMM=gsap.matchMedia();
+
+/* ── Desktop animations ── */
+advMM.add('(min-width:769px)',()=>{
+
+  /* Stats block – bounce in */
+  gsap.from('.stats > div',{
+    y:90,scale:.6,opacity:0,stagger:.1,duration:.9,ease:'back.out(2)',overwrite:true,
+    scrollTrigger:{trigger:'.stats',start:'top 83%'}
+  });
+
+  /* Work cards – clip-path reveal */
+  gsap.from('#work .card',{
+    clipPath:'inset(0 0 100% 0)',y:20,opacity:0,stagger:.1,duration:.9,ease:'power3.out',overwrite:true,
+    scrollTrigger:{trigger:'#work .grid',start:'top 80%'}
+  });
+
+  /* Services section – zoom in from compressed */
+  gsap.fromTo('#services',
+    {scale:.88,borderRadius:'80px'},
+    {scale:1,borderRadius:'clamp(28px,4vw,56px)',duration:1.4,ease:'power2.out',
+     scrollTrigger:{trigger:'#services',start:'top 88%',toggleActions:'play none none reverse'}}
+  );
+  /* Services cards – cascade with rotation */
+  gsap.from('.sv-card',{
+    y:120,opacity:0,scale:.82,rotation:4,stagger:.08,duration:1.05,ease:'power3.out',overwrite:true,
+    scrollTrigger:{trigger:'.sv-grid',start:'top 82%'}
+  });
+
+  /* Featured work – zoom in */
+  gsap.fromTo('#featured-work',
+    {scale:.93},
+    {scale:1,duration:1.2,ease:'power2.out',
+     scrollTrigger:{trigger:'#featured-work',start:'top 88%'}}
+  );
+  /* Featured – left column words stagger */
+  gsap.from('#featured-work .feat-cs > div:first-child > *',{
+    x:-80,opacity:0,stagger:.1,duration:1.1,ease:'power3.out',overwrite:true,
+    scrollTrigger:{trigger:'#featured-work',start:'top 78%'}
+  });
+  /* Featured – visual panel */
+  gsap.from('.feat-visual',{
+    scale:.78,opacity:0,rotation:5,duration:1.3,ease:'power3.out',overwrite:true,
+    scrollTrigger:{trigger:'.feat-visual',start:'top 82%'}
+  });
+  /* Metric cards – pop */
+  gsap.from('.feat-m',{
+    scale:0,opacity:0,stagger:.08,duration:.7,ease:'back.out(2.5)',overwrite:true,
+    scrollTrigger:{trigger:'.feat-metrics',start:'top 86%'}
+  });
+
+  /* Cases – big numbers slam in from oversized */
+  $$('#cases .big').forEach(el=>{
+    gsap.from(el,{
+      scale:3,opacity:0,filter:'blur(16px)',duration:.85,ease:'expo.out',overwrite:true,
+      scrollTrigger:{trigger:el,start:'top 86%'}
+    });
+  });
+  /* Cases section zoom */
+  gsap.fromTo('#cases',
+    {scale:.91},
+    {scale:1,duration:1.2,ease:'power2.out',
+     scrollTrigger:{trigger:'#cases',start:'top 88%'}}
+  );
+
+  /* Testimonials – 3D rotateX flip */
+  gsap.from('.tm',{
+    rotateX:80,opacity:0,transformPerspective:900,
+    stagger:.12,duration:1.05,ease:'power3.out',overwrite:true,
+    scrollTrigger:{trigger:'#testimonials .grid',start:'top 82%'}
+  });
+
+  /* Pricing – staggered zoom spring */
+  gsap.from('.price',{
+    y:110,scale:.85,opacity:0,stagger:.12,duration:1.1,ease:'back.out(1.6)',overwrite:true,
+    scrollTrigger:{trigger:'.pr-pk',start:'top 82%'}
+  });
+
+  /* Philosophy quotes section – zoom */
+  gsap.fromTo('[id="qsWrap"]',
+    {scale:.88,opacity:.5},
+    {scale:1,opacity:1,duration:1.3,ease:'power2.out',
+     scrollTrigger:{trigger:'[id="qsWrap"]',start:'top 82%'}}
+  );
+
+  /* CTA harvest band – heading zoom from large */
+  gsap.from('.harvest-band h2',{
+    scale:1.65,opacity:0,filter:'blur(14px)',duration:1.3,ease:'expo.out',overwrite:true,
+    scrollTrigger:{trigger:'.harvest-band',start:'top 76%'}
+  });
+  gsap.from('.harvest-band .lead, .harvest-band .cta-row, .harvest-band .harvest-avail',{
+    y:50,opacity:0,stagger:.12,duration:1,ease:'power3.out',overwrite:true,
+    scrollTrigger:{trigger:'.harvest-band',start:'top 72%'}
+  });
+
+  /* Parallax – hero heading lines scroll up at different speeds */
+  $$('.ln').forEach((el,i)=>{
+    gsap.to(el,{yPercent:-12*(i+1),ease:'none',
+      scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}
+    });
+  });
+
+  /* Marquee velocity on scroll */
+  ScrollTrigger.create({
+    trigger:'body',start:0,end:'max',
+    onUpdate(self){
+      const v=Math.min(6,1+Math.abs(self.getVelocity())*.003);
+      gsap.getTweensOf('#mt').forEach(tw=>tw.timeScale(v));
+      gsap.delayedCall(.6,()=>gsap.getTweensOf('#mt').forEach(tw=>gsap.to(tw,{timeScale:1,duration:.5})));
+    }
+  });
+
+  return ()=>{};
+});
+
+/* ── All devices: 3D card tilt on hover ── */
+$$('.card,.price,.feat-m,.feat-stat,.feat-visual').forEach(c=>{
+  c.style.willChange='transform';
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    gsap.to(c,{rotateY:x*14,rotateX:-y*12,transformPerspective:1000,scale:1.03,duration:.35,ease:'power1.out'});
+  });
+  c.addEventListener('mouseleave',()=>gsap.to(c,{rotateX:0,rotateY:0,scale:1,duration:.9,ease:'elastic.out(1,.4)'}));
+});
+
 /* ── Philosophy quotes slider ── */
 (function(){
   const track=document.querySelector('#qsTrack');
