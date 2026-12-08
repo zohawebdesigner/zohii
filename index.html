@@ -275,6 +275,10 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 .faq-layout{display:grid;grid-template-columns:minmax(0,900px) auto;justify-content:space-between;gap:40px;align-items:start;margin-top:40px}.faq-layout .faq{margin-top:0}
 .faq-art{position:sticky;top:130px}.faq-art img{display:block;width:clamp(220px,26vw,360px);height:auto;will-change:transform}
 @media(max-width:1023px){.faq-art{display:none}}
+/* butterfly */
+#bf-path{position:fixed;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+#bf{position:fixed;z-index:4;left:0;top:0;width:clamp(80px,10vw,140px);height:auto;pointer-events:none;will-change:transform;transform-origin:50% 50%;display:block}
+@media(prefers-reduced-motion:reduce){#bf{display:none!important}}
 </style>
 </head>
 <body>
@@ -443,10 +447,17 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
   </div>
 </footer>
 
+<!-- butterfly flight -->
+<svg id="bf-path" aria-hidden="true"><path id="bf-shape" fill="none"/></svg>
+<video id="bf" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+  <source src="butterfly.webm" type="video/webm">
+</video>
+
 <div id="wipe"></div><div id="pf-pop" data-lenis-prevent><div class="pp" id="pp"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
 <script>
@@ -735,6 +746,56 @@ gsap.to('#faqImg',{rotation:360,ease:'none',scrollTrigger:{trigger:'.faq-layout'
 /* team card tilt (if ever visited) */
 $$('.mem').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(c,{rotateY:x*10,rotateX:-y*10,transformPerspective:900,duration:.4})});c.addEventListener('mouseleave',()=>gsap.to(c,{rotateX:0,rotateY:0,duration:.8,ease:'elastic.out(1,.4)'}))});
 gsap.set('#wipe',{yPercent:100});
+
+/* ── Butterfly flight ── */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  gsap.registerPlugin(MotionPathPlugin);
+  const bf=document.querySelector('#bf');
+  const bfSvg=document.querySelector('#bf-path');
+  const bfShape=document.querySelector('#bf-shape');
+  let flightTween,bankTween,rsTimer;
+  function buildPath(){
+    const W=window.innerWidth,H=window.innerHeight;
+    const bw=bf.getBoundingClientRect().width||110;
+    const px=Math.min(bw/2+16,W*.22),py=Math.min(bw*.4+16,H*.22);
+    const l=px,r=W-px,t=py,b=H-py,w=r-l,h=b-t;
+    const P=(x,y)=>[l+w*x,t+h*y];
+    const [sx,sy]=P(.08,.38);
+    const d=[
+      `M ${sx} ${sy}`,
+      `C ${P(.22,.16).join(' ')}, ${P(.48,.17).join(' ')}, ${P(.67,.29).join(' ')}`,
+      `C ${P(.87,.38).join(' ')}, ${P(.97,.49).join(' ')}, ${P(.86,.59).join(' ')}`,
+      `C ${P(.74,.70).join(' ')}, ${P(.49,.68).join(' ')}, ${P(.31,.61).join(' ')}`,
+      `C ${P(.13,.55).join(' ')}, ${P(.09,.70).join(' ')}, ${P(.27,.83).join(' ')}`,
+      `C ${P(.46,.97).join(' ')}, ${P(.75,.91).join(' ')}, ${P(.88,.78).join(' ')}`,
+      `C ${P(.98,.68).join(' ')}, ${P(.94,.48).join(' ')}, ${P(.78,.39).join(' ')}`,
+      `C ${P(.57,.27).join(' ')}, ${P(.25,.24).join(' ')}, ${sx} ${sy}`
+    ].join(' ');
+    bfSvg.setAttribute('width',W);bfSvg.setAttribute('height',H);
+    bfSvg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    bfShape.setAttribute('d',d);
+    return bfShape;
+  }
+  function fly(){
+    if(flightTween)flightTween.kill();
+    if(bankTween)bankTween.kill();
+    const p=buildPath();
+    gsap.set(bf,{x:0,y:0,xPercent:-50,yPercent:-50,rotation:0,scaleX:-1});
+    flightTween=gsap.to(bf,{duration:28,ease:'none',repeat:-1,
+      motionPath:{path:p,autoRotate:false,start:0,end:1}});
+    bankTween=gsap.timeline({repeat:-1})
+      .to(bf,{rotation:6,duration:3.5,ease:'sine.inOut'})
+      .to(bf,{rotation:1,duration:2.5,ease:'sine.inOut'})
+      .to(bf,{rotation:-6,duration:3.2,ease:'sine.inOut'})
+      .to(bf,{rotation:-1,duration:2.4,ease:'sine.inOut'})
+      .to(bf,{rotation:5,duration:3,ease:'sine.inOut'})
+      .to(bf,{rotation:0,duration:2.2,ease:'sine.inOut'});
+  }
+  bf.addEventListener('loadedmetadata',fly);
+  if(bf.readyState>=1)fly();
+  window.addEventListener('resize',()=>{clearTimeout(rsTimer);rsTimer=setTimeout(fly,200)},{passive:true});
+})();
 </script>
 </body>
 </html>
