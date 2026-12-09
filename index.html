@@ -375,16 +375,16 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 <div id="reveal">
 
 <nav><div class="nav"><a class="logo" href="index.html">Zoha Khan</a>
-<div class="ctl"><button class="cta sm" data-audit><span>GET FREE AUDIT</span></button><button class="chip hide" id="sfx"><i></i>SFX OFF</button><button class="chip" id="theme">LIGHT</button><button class="burger" id="bg" aria-label="Menu"><s></s><s></s></button></div></div></nav>
+<div class="ctl"><button class="cta sm" data-audit><span>GET FREE AUDIT</span></button><button class="chip hide" id="sfx"><i></i>SFX ON</button><button class="chip" id="theme">LIGHT</button><button class="burger" id="bg" aria-label="Menu"><s></s><s></s></button></div></div></nav>
 
 <div id="menu" aria-hidden="true" data-lenis-prevent><div class="wrap">
 <div class="menu-links">
 <a class="m" href="index.html"><span>Home</span></a><a class="m" href="about.html"><span>About us</span></a><a class="m" href="services.html"><span>Our Services</span></a><a class="m" href="index.html#portfolio"><span>Portfolio</span></a><a class="m" href="index.html#cases"><span>Case studies</span></a><a class="m" href="index.html#pricing"><span>Pricing</span></a><a class="m" href="index.html#contact"><span>Get free audit</span></a>
 </div>
-<div class="menu-side"><div class="menu-actions"><button class="chip" id="sfxMenu"><i></i>SFX OFF</button><button class="chip" id="themeMenu">LIGHT</button></div>
+<div class="menu-side"><div class="menu-actions"><button class="chip" id="sfxMenu"><i></i>SFX ON</button><button class="chip" id="themeMenu">LIGHT</button></div>
 <div class="menu-socials"><a class="soc" href="https://instagram.com" target="_blank" rel="noreferrer noopener" aria-label="Instagram"><i class="soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></i><span>Instagram</span><em>↗</em></a><a class="soc" href="https://www.tiktok.com" target="_blank" rel="noreferrer noopener" aria-label="TikTok"><i class="soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 3c.3 2.5 2 4.2 4.6 4.4"/></svg></i><span>TikTok</span><em>↗</em></a><a class="soc" href="https://www.linkedin.com" target="_blank" rel="noreferrer noopener" aria-label="LinkedIn"><i class="soc-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M12 13c0-1.6 1-2.6 2.4-2.6S17 11.4 17 13v3"/></svg></i><span>LinkedIn</span><em>↗</em></a></div></div></div></div>
 
-<button class="sfx-float off" id="sfxFloat" aria-label="Toggle sound effects: off"><i></i><span>SFX OFF</span></button>
+<button class="sfx-float" id="sfxFloat" aria-label="Toggle sound effects: on"><i></i><span>SFX ON</span></button>
 
 <main id="top">
 <header class="hero"><div class="blob"></div><div class="wrap">
@@ -785,7 +785,7 @@ function tone(f,d,v){
    log Chrome's "AudioContext was not allowed to start" warning. */
 let S=null;
 function buildSounds(){return S||(S={hover:tone(880,.08,.4),click:tone(520,.15,.7),whoosh:tone(220,.5,.5),done:tone(1040,.35,.6)})}
-let sfx=false;const play=k=>{if(!sfx)return;buildSounds()[k].play()};
+let sfx=true;const play=k=>{if(!sfx)return;buildSounds()[k].play()};
 const sfxButtons=[$('#sfx'),$('#sfxMenu'),$('#sfxFloat')];
 function syncSfxUI(){
   sfxButtons.forEach(btn=>{
@@ -795,23 +795,7 @@ function syncSfxUI(){
   });
   [$('#theme'),$('#themeMenu')].filter(Boolean).forEach(btn=>btn.textContent=document.documentElement.dataset.theme==='light'?'LIGHT':'DARK');
 }
-function toggleSfx(){
-  sfx=!sfx;syncSfxUI();
-  if(sfx){
-    play('click');
-    if(typeof initTunnelAudio==='function'){
-      initTunnelAudio();
-      if(tAudio.ctx&&tAudio.ctx.state==='suspended')tAudio.ctx.resume();
-      if(tAudio.master&&tAudio.ctx){
-        tAudio.master.gain.setValueAtTime(tAudio.master.gain.value,tAudio.ctx.currentTime);
-        tAudio.master.gain.linearRampToValueAtTime(0.7,tAudio.ctx.currentTime+1);
-      }
-    }
-  }else if(tAudio.master&&tAudio.ctx){
-    tAudio.master.gain.setValueAtTime(tAudio.master.gain.value,tAudio.ctx.currentTime);
-    tAudio.master.gain.linearRampToValueAtTime(0,tAudio.ctx.currentTime+.4);
-  }
-}
+function toggleSfx(){sfx=!sfx;syncSfxUI();if(sfx)play('click')}
 $('#sfx').onclick=toggleSfx;$('#sfxMenu').onclick=toggleSfx;$('#sfxFloat').onclick=toggleSfx;
 syncSfxUI();
 document.addEventListener('mouseover',e=>{if(e.target.closest('.cta,.chip,.card,.m,.flip,.soc'))play('hover')});
@@ -1385,7 +1369,9 @@ const _ungate=()=>{
   initTunnelAudio();
   if(tAudio.ctx&&tAudio.ctx.state==='suspended')tAudio.ctx.resume();
 };
-['click','touchstart','keydown','mousemove','pointerdown','scroll'].forEach(ev=>document.addEventListener(ev,_ungate,{once:true,passive:true}));
+/* only real discrete gestures count — mousemove/scroll fired this far
+   too eagerly, starting ambient audio before the user had done anything */
+['click','touchstart','keydown','pointerdown'].forEach(ev=>document.addEventListener(ev,_ungate,{once:true,passive:true}));
 
 /* ── Three.js renderer ───────────────────────────────────── */
 const canvas=document.querySelector('#pre-scene');
