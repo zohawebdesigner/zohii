@@ -780,8 +780,12 @@ function tone(f,d,v){
   let bin='';new Uint8Array(buffer).forEach(x=>bin+=String.fromCharCode(x));
   return new Howl({src:['data:audio/wav;base64,'+btoa(bin)],format:['wav'],volume:.6});
 }
-const S={hover:tone(880,.08,.4),click:tone(520,.15,.7),whoosh:tone(220,.5,.5),done:tone(1040,.35,.6)};
-let sfx=false;const play=k=>sfx&&S[k].play();
+/* Built lazily, inside a real user-gesture call stack (toggleSfx), so
+   Howler doesn't construct its AudioContext at page load — that would
+   log Chrome's "AudioContext was not allowed to start" warning. */
+let S=null;
+function buildSounds(){return S||(S={hover:tone(880,.08,.4),click:tone(520,.15,.7),whoosh:tone(220,.5,.5),done:tone(1040,.35,.6)})}
+let sfx=false;const play=k=>{if(!sfx)return;buildSounds()[k].play()};
 const sfxButtons=[$('#sfx'),$('#sfxMenu'),$('#sfxFloat')];
 function syncSfxUI(){
   sfxButtons.forEach(btn=>{
