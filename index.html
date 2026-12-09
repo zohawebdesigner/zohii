@@ -35,19 +35,6 @@ h1{font-size:clamp(46px,8vw,118px)}h2{font-size:clamp(34px,5vw,68px);margin:18px
 @media (min-width:1200px){.hero h1{font-size:clamp(50px,5.8vw,108px)}}
 .lead{font-size:clamp(18px,2vw,26px);font-weight:200;line-height:1.5;color:var(--mut);max-width:640px}
 
-/* ─── NEW PRELOADER ─── */
-#pre{position:fixed;inset:0;z-index:100;background:#fff;overflow:hidden}
-#pre-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-#pre-chars{position:absolute;inset:0;perspective:900px}
-.pre-c{position:absolute;font-family:Poppins,sans-serif;font-weight:700;line-height:1;color:#111;transform-style:preserve-3d;will-change:transform,opacity;user-select:none;pointer-events:none}
-#pre-rebuild{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none}
-#pre-creating{font-family:Poppins,sans-serif;font-size:clamp(10px,1.6vw,18px);font-weight:700;letter-spacing:.45em;text-transform:uppercase;color:#111;opacity:0;transform:translateY(20px)}
-#pre-exp{font-family:Poppins,sans-serif;font-size:clamp(44px,9vw,130px);font-weight:700;letter-spacing:-.04em;line-height:.95;color:#111;opacity:0;transform:translateY(30px);text-align:center}
-#pre-exp .pg{background:linear-gradient(100deg,#ff3d9a,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
-#pre-counter{font-family:Poppins,sans-serif;font-size:clamp(56px,11vw,150px);font-weight:700;letter-spacing:-.05em;color:#111;opacity:0;line-height:1;margin-top:12px}
-#pre-bar-wrap{width:clamp(140px,24vw,320px);height:2px;background:#e4e4e4;border-radius:2px;overflow:hidden;opacity:0}
-#pre-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#ff3d9a,#a855f7);border-radius:2px}
-/* ─── END PRELOADER ─── */
 
 /* nav */
 nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;z-index:50}
@@ -348,19 +335,6 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 </style>
 </head>
 <body>
-
-<!-- ─── PRELOADER ─── -->
-<div id="pre">
-  <div id="pre-scene">
-    <div id="pre-chars"></div>
-    <div id="pre-rebuild">
-      <div id="pre-creating">CREATING</div>
-      <div id="pre-exp">EXPERI<span class="pg">ENCES</span></div>
-      <div id="pre-counter">000</div>
-      <div id="pre-bar-wrap"><div id="pre-bar-fill"></div></div>
-    </div>
-  </div>
-</div>
 
 <nav><div class="nav"><a class="logo" href="index.html">Zoha Khan</a>
 <div class="ctl"><button class="cta sm" data-audit><span>GET FREE AUDIT</span></button><button class="chip hide" id="sfx"><i></i>SFX ON</button><button class="chip" id="theme">LIGHT</button><button class="burger" id="bg" aria-label="Menu"><s></s><s></s></button></div></div></nav>
@@ -775,130 +749,11 @@ $('#theme').onclick=toggleTheme;$('#themeMenu').onclick=toggleTheme;
 $('#mt').innerHTML=Array(2).fill(['Instagram','TikTok','LinkedIn','YouTube Shorts','Pinterest','Content Strategy','Community','Paid Social'].map(x=>`<span>${x}</span><span class="hl">✦</span>`).join('')).join('');
 gsap.to('#mt',{xPercent:-50,duration:30,ease:'none',repeat:-1});
 
-/* ─── TYPOGRAPHY EXPLOSION PRELOADER ─── */
-(function initPreloader(){
-  const rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(rm){
-    document.getElementById('pre').style.display='none';
-    gsap.set(['.ln','.hero .pill','.hero .lead','.hero .row'],{opacity:1,y:0});
-    lenis.start();return;
-  }
-  gsap.set(['.ln','.hero .pill','.hero .lead','.hero .row'],{opacity:0,y:60});
-
-  const pre=document.getElementById('pre');
-  const charsWrap=document.getElementById('pre-chars');
-  const W=window.innerWidth,H=window.innerHeight;
-  const fz=Math.min(Math.max(W*0.11,70),160);
-  const lw=fz*0.63;
-
-  /* Build letter elements: ZOHA KHAN (8 visible letters, skip space) */
-  const letters='ZOHA KHAN'.split('');
-  const spacingBonus=fz*0.5;
-  const totalW=lw*8+spacingBonus;
-  const baseX=(W-totalW)/2;
-  const baseY=(H-fz)/2;
-
-  let lIdx=0;
-  const els=[];
-  letters.forEach((ch,i)=>{
-    if(ch===' '){return;}
-    const el=document.createElement('div');
-    el.className='pre-c';
-    el.textContent=ch;
-    el.style.fontSize=fz+'px';
-    const colIdx=lIdx;
-    const isKhan=lIdx>=4;
-    const tx=baseX+lIdx*lw+(isKhan?spacingBonus:0);
-    const ty=baseY;
-    /* Start positions: each letter from a different edge */
-    const edges=[
-      {sx:-fz*2,sy:H*0.1},{sx:W*0.2,sy:-fz*2},{sx:W+fz*2,sy:-fz*1.5},{sx:-fz*2,sy:H*0.6},
-      {sx:W+fz*2,sy:H*0.2},{sx:W*0.4,sy:H+fz*2},{sx:-fz*2,sy:H*0.85},{sx:W+fz*2,sy:H+fz}
-    ];
-    const ep=edges[lIdx]||{sx:W/2,sy:-fz*2};
-    gsap.set(el,{x:ep.sx,y:ep.sy,opacity:0,rotateX:gsap.utils.random(-120,120),rotateY:gsap.utils.random(-120,120),scale:0.4});
-    el._tx=tx;el._ty=ty;
-    charsWrap.appendChild(el);
-    els.push(el);
-    lIdx++;
-  });
-
-  const tl=gsap.timeline();
-
-  /* Stage 1–2: Invasion - letters fly in from edges */
-  tl.to({},{duration:0.15}); /* tiny breath */
-  els.forEach((el,i)=>{
-    tl.to(el,{
-      x:el._tx,y:el._ty,opacity:1,rotateX:0,rotateY:0,scale:1,
-      duration:0.75,ease:'expo.out'
-    },0.15+i*0.07);
-  });
-
-  /* Stage 3: Collision bounce */
-  tl.to(els,{rotateY:(i)=>i%2===0?18:-18,rotateX:(i)=>i%2===0?-10:10,scale:1.08,duration:0.3,ease:'power2.out',stagger:.025},0.9);
-  tl.to(els,{rotateY:0,rotateX:0,scale:1,duration:0.5,ease:'elastic.out(1,.4)',stagger:.02},'<.2');
-
-  /* Stage 4: Disintegration */
-  const scatterX=()=>gsap.utils.random(-W*0.7,W*0.7);
-  const scatterY=()=>gsap.utils.random(-H*0.8,H*0.8);
-  tl.to(els,{
-    x:(i)=>els[i]._tx+scatterX(),
-    y:(i)=>els[i]._ty+scatterY(),
-    opacity:0,scale:0.08,
-    rotateZ:(i)=>gsap.utils.random(-200,200),
-    duration:0.65,ease:'power3.in',stagger:.035
-  },'+=0.25');
-
-  /* Stage 5: Reconstruction — CREATING + EXPERIENCES */
-  const creating=document.getElementById('pre-creating');
-  const exp=document.getElementById('pre-exp');
-  tl.to(creating,{opacity:1,y:0,duration:0.5,ease:'power3.out'},'+=0.05');
-  tl.to(exp,{opacity:1,y:0,duration:0.65,ease:'expo.out'},'-=0.25');
-
-  /* Stage 6: Counter */
-  const counterEl=document.getElementById('pre-counter');
-  const barFill=document.getElementById('pre-bar-fill');
-  const barWrap=document.getElementById('pre-bar-wrap');
-  tl.to(counterEl,{opacity:1,duration:0.3},'+=0.1');
-  tl.to(barWrap,{opacity:1,duration:0.3},'<');
-
-  let countDone=false,loadDone=false;
-  window.addEventListener('load',()=>{loadDone=true;});
-  /* Hard fallback */
-  const fallback=setTimeout(()=>{loadDone=true;},9000);
-
-  const cnt={v:0};
-  tl.to(cnt,{
-    v:100,duration:2.4,ease:'power2.inOut',
-    onUpdate(){
-      const n=Math.round(cnt.v);
-      counterEl.textContent=String(n).padStart(3,'0');
-      barFill.style.width=n+'%';
-    },
-    onComplete(){
-      countDone=true;clearTimeout(fallback);
-      /* Wait for real load too (max 2 extra sec) */
-      let waited=0;
-      const poll=setInterval(()=>{
-        if(loadDone||waited>=20){clearInterval(poll);stage7();}
-        waited++;
-      },100);
-    }
-  });
-
-  function stage7(){
-    const tl7=gsap.timeline({onComplete(){
-      pre.style.display='none';
-      playGlitter();
-      lenis.start();
-      gsap.to(['.ln','.hero .pill','.hero .lead','.hero .row'],{opacity:1,y:0,stagger:.12,duration:1,ease:'power4.out'});
-      gsap.from('.flip',{opacity:0,x:80,rotate:4,duration:1.2,ease:'power4.out',delay:.1});
-    }});
-    tl7.to([creating,exp,counterEl,barWrap],{scale:1.06,opacity:0,duration:0.4,ease:'power3.in',stagger:.04});
-    tl7.to(pre,{opacity:0,duration:0.35,ease:'power2.in'},'-=0.1');
-  }
-})();
-/* ─── END PRELOADER ─── */
+/* ─── Page ready: start scroll, animate hero in ─── */
+lenis.start();
+playGlitter();
+gsap.from(['.ln','.hero .pill','.hero .lead','.hero .row'],{opacity:0,y:40,stagger:.1,duration:.9,ease:'power3.out'});
+gsap.from('.flip',{opacity:0,x:60,rotate:3,duration:1,ease:'power3.out',delay:.1});
 
 /* reveals + counters — advanced-anim elements excluded to avoid double-animate */
 const _advSet=new Set([...$$('.sv-card'),...$$('.tm'),...$$('.price'),...$$('.feat-visual'),...$$('.harvest-band'),...$$('.qs-wrap'),...$$('#work .card')]);
