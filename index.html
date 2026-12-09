@@ -1197,7 +1197,6 @@ ScrollTrigger.refresh();
     {sel:'.kk-l1',speed:.55,dir:-1},
     {sel:'.kk-l2',speed:.85,dir:1},
     {sel:'.kk-l3',speed:.65,dir:-1},
-    {sel:'.kk-l4',speed:.95,dir:1},
     {sel:'.kk-l5',speed:.4,dir:-1}
   ];
   const kkAnims=[];
@@ -1237,7 +1236,6 @@ ScrollTrigger.refresh();
   kkMaster.to('.kk-l1',{xPercent:-9,y:-30,rotation:-2,ease:'none'},.4);
   kkMaster.to('.kk-l2',{xPercent:12,y:-15,rotation:2,ease:'none'},.4);
   kkMaster.to('.kk-l3',{xPercent:-12,y:20,rotation:1.5,ease:'none'},.4);
-  kkMaster.to('.kk-l4',{xPercent:10,y:35,rotation:-2,ease:'none'},.4);
 
   kkMaster.to('.kk-l5',{rotation:8,xPercent:12,scale:1.12,ease:'none'},1);
   kkMaster.to('.kk-l1',{xPercent:16,rotation:3,ease:'none'},1);
@@ -1246,7 +1244,6 @@ ScrollTrigger.refresh();
   kkMaster.to('.kk-l1',{scale:.85,y:-75,opacity:.7,ease:'none'},1.7);
   kkMaster.to('.kk-l2',{scale:1.15,y:30,ease:'none'},1.7);
   kkMaster.to('.kk-l3',{scale:.9,y:80,opacity:.75,ease:'none'},1.7);
-  kkMaster.to('.kk-l4',{scale:1.1,y:-30,ease:'none'},1.7);
   kkMaster.to('.kk-l5',{rotation:-8,scale:.9,xPercent:-8,ease:'none'},1.7);
 
   kkMaster.to('#kkCopy',{scale:.88,ease:'none'},2.3);
@@ -1256,7 +1253,6 @@ ScrollTrigger.refresh();
   kkMaster.to('.kk-l1',{xPercent:-22,y:-110,rotation:-5,scale:.75,opacity:.45,ease:'none'},3);
   kkMaster.to('.kk-l2',{xPercent:24,y:-65,rotation:4,scale:.9,ease:'none'},3);
   kkMaster.to('.kk-l3',{xPercent:-20,y:100,rotation:4,scale:.8,opacity:.5,ease:'none'},3);
-  kkMaster.to('.kk-l4',{xPercent:20,y:80,rotation:-4,scale:.85,ease:'none'},3);
   kkMaster.to('.kk-l5',{rotation:0,xPercent:0,scale:1.15,ease:'none'},3);
 
   let _kkVT;
@@ -1282,6 +1278,71 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
 await document.fonts.ready;
 
+/* Hide hero elements before tunnel shows — they stagger in during the circle reveal */
+gsap.set(['.ln','.hero .pill','.hero .lead','.hero .row'],{opacity:0,y:40});
+gsap.set('.flip',{opacity:0,x:60,rotate:3});
+
+/* ── Continuous tunnel ambient sound ─────────────────────────
+   White-noise wind + sub drone. Tries to start immediately;
+   falls back to first user gesture if autoplay is blocked.    */
+let tAudio={ctx:null,master:null};
+function initTunnelAudio(){
+  if(tAudio.ctx)return;
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    tAudio.ctx=ctx;
+
+    /* White noise – rushing wind */
+    const bufSz=ctx.sampleRate*3;
+    const buf=ctx.createBuffer(1,bufSz,ctx.sampleRate);
+    const d=buf.getChannelData(0);
+    for(let i=0;i<bufSz;i++)d[i]=Math.random()*2-1;
+    const noise=ctx.createBufferSource();
+    noise.buffer=buf;noise.loop=true;
+
+    /* Band-pass shapes the whoosh */
+    const filt=ctx.createBiquadFilter();
+    filt.type='bandpass';filt.frequency.value=360;filt.Q.value=0.9;
+
+    /* Slow LFO sweeps filter for a breathing pulse */
+    const lfo=ctx.createOscillator();
+    lfo.type='sine';lfo.frequency.value=0.35;
+    const lfoG=ctx.createGain();lfoG.gain.value=290;
+    lfo.connect(lfoG);lfoG.connect(filt.frequency);
+
+    /* Sub drone */
+    const drone=ctx.createOscillator();
+    drone.type='sawtooth';drone.frequency.value=55;
+    const dist=ctx.createWaveShaper();
+    const cv=new Float32Array(256);
+    for(let i=0;i<256;i++){const v=i*2/255-1;cv[i]=Math.tanh(v*3);}
+    dist.curve=cv;
+    const droneG=ctx.createGain();droneG.gain.value=0.055;
+
+    const master=ctx.createGain();
+    tAudio.master=master;
+    master.gain.setValueAtTime(0,ctx.currentTime);
+    master.connect(ctx.destination);
+
+    const noiseG=ctx.createGain();noiseG.gain.value=0.14;
+    noise.connect(filt);filt.connect(noiseG);noiseG.connect(master);
+    drone.connect(dist);dist.connect(droneG);droneG.connect(master);
+
+    noise.start();drone.start();lfo.start();
+
+    /* Fade in */
+    master.gain.linearRampToValueAtTime(0.7,ctx.currentTime+1.6);
+    if(ctx.state==='suspended')ctx.resume();
+  }catch(e){}
+}
+/* AudioContext must start on a user gesture — never on page load */
+const _ungate=()=>{
+  initTunnelAudio();
+  if(tAudio.ctx&&tAudio.ctx.state==='suspended')tAudio.ctx.resume();
+};
+['click','touchstart','keydown','mousemove','pointerdown','scroll'].forEach(ev=>document.addEventListener(ev,_ungate,{once:true,passive:true}));
+
+/* ── Three.js renderer ───────────────────────────────────── */
 const canvas=document.querySelector('#pre-scene');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -1290,8 +1351,7 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x080808);
 const camera=new THREE.PerspectiveCamera(78,innerWidth/innerHeight,.1,5000);
-camera.position.set(0,0,0);
-camera.rotation.order='YXZ';
+camera.position.set(0,0,0);camera.rotation.order='YXZ';
 
 function makeTexture(kind){
   const c=document.createElement('canvas');
@@ -1304,9 +1364,8 @@ function makeTexture(kind){
     x.textAlign='center';x.textBaseline='middle';
     x.lineJoin='miter';x.miterLimit=2;
     x.strokeStyle='#090909';x.lineWidth=2;
-    x.strokeText('ZOHA KHAN',512,265);
-    x.fillText('ZOHA KHAN',512,265);
-  } else {
+    x.strokeText('ZOHA KHAN',512,265);x.fillText('ZOHA KHAN',512,265);
+  }else{
     x.fillStyle='#f5f5f2';x.fillRect(0,0,c.width,c.height);
     for(let y=0;y<512;y+=92){
       x.fillStyle='#111';x.fillRect(0,y,1024,15);
@@ -1343,8 +1402,7 @@ for(let z=-8;z>-TL;z-=13){
 }
 const coreGroup=new THREE.Group();coreGroup.position.set(0,0,-220);
 const core=new THREE.Mesh(new THREE.OctahedronGeometry(1.05,0),new THREE.MeshBasicMaterial({color:0x16f2ce}));
-coreGroup.add(core);
-coreGroup.add(new THREE.PointLight(0x16f2ce,35,65));
+coreGroup.add(core);coreGroup.add(new THREE.PointLight(0x16f2ce,35,65));
 const portal=new THREE.Mesh(
   new THREE.PlaneGeometry(1,1),
   new THREE.MeshBasicMaterial({color:0x16f2ce,side:THREE.DoubleSide,transparent:true,opacity:0,depthWrite:false})
@@ -1384,8 +1442,7 @@ gsap.to(progress,{v:100,duration:5.8,ease:'power1.inOut',
   onUpdate(){
     const n=Math.round(progress.v);
     const f=String(n).padStart(2,'0');
-    countEl.textContent=f;
-    pctEl.setAttribute('data-value',f);
+    countEl.textContent=f;pctEl.setAttribute('data-value',f);
     gsap.set(barEl,{width:n+'%'});
     if(n!==progress.last){
       gsap.fromTo('.pre-number-wrap',{scale:1.14,filter:'blur(2px)'},{scale:1,filter:'blur(0px)',duration:.22,ease:'power3.out',overwrite:true});
@@ -1393,6 +1450,12 @@ gsap.to(progress,{v:100,duration:5.8,ease:'power1.inOut',
     }
   },
   onComplete(){
+    /* Fade out tunnel ambient sound during the exit */
+    if(tAudio.master&&tAudio.ctx){
+      tAudio.master.gain.setValueAtTime(tAudio.master.gain.value,tAudio.ctx.currentTime);
+      tAudio.master.gain.linearRampToValueAtTime(0,tAudio.ctx.currentTime+1.4);
+    }
+
     const exit=gsap.timeline();
     exit.to(camera.position,{z:-205,duration:1.15,ease:'power4.in'},0);
     exit.to(camera,{fov:108,duration:1.05,ease:'power3.in',onUpdate:()=>camera.updateProjectionMatrix()},0);
@@ -1400,16 +1463,20 @@ gsap.to(progress,{v:100,duration:5.8,ease:'power1.inOut',
     exit.to(portal.scale,{x:1500,y:1500,duration:1.05,ease:'power4.in'},.25);
     exit.to(coreGroup.scale,{x:0.01,y:0.01,z:0.01,duration:.45,ease:'power2.in'},.2);
     exit.to('.pre-readout,.pre-hud,.pre-footer-hud',{autoAlpha:0,duration:.22},.18);
+    /* Circle expands from centre — reveals the page */
     exit.to('#reveal',{clipPath:'circle(150% at 50% 50%)',duration:1.18,ease:'power4.inOut'},.3);
+    /* Hero elements stagger in DURING the expansion — matches original timing */
+    exit.to(['.ln','.hero .pill','.hero .lead','.hero .row'],{opacity:1,y:0,stagger:.1,duration:.9,ease:'power3.out'},1.05);
+    exit.to('.flip',{opacity:1,x:0,rotate:0,duration:1,ease:'power3.out'},1.1);
     exit.call(()=>{
       running=false;
       document.getElementById('pre-tunnel').style.display='none';
       const rv=document.getElementById('reveal');
       rv.style.willChange='auto';rv.style.clipPath='none';
       lenis.start();
-      playGlitter();
-      gsap.from(['.ln','.hero .pill','.hero .lead','.hero .row'],{opacity:0,y:40,stagger:.1,duration:.9,ease:'power3.out'});
-      gsap.from('.flip',{opacity:0,x:60,rotate:3,duration:1,ease:'power3.out',delay:.1});
+      playGlitter(); /* shimmer sound burst on reveal */
+      ScrollTrigger.refresh();
+      if(tAudio.ctx)try{tAudio.ctx.close();}catch(e){}
     });
   }
 });
@@ -1420,7 +1487,9 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches){
   document.getElementById('pre-tunnel').style.display='none';
   const rv=document.getElementById('reveal');
   rv.style.clipPath='none';rv.style.willChange='auto';
+  gsap.set(['.ln','.hero .pill','.hero .lead','.hero .row','.flip'],{clearProps:'all'});
   lenis.start();playGlitter();
+  if(tAudio.ctx)try{tAudio.ctx.close();}catch(e){}
 }
 </script>
 <!-- ─── END TUNNEL PRELOADER THREE.JS ─── -->
