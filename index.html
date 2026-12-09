@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zoha Khan | Social Media That Makes People Buy"><meta name="twitter:description" content="Zoha Khan is a social media manager who turns attention into sales with strategy, Reels, content and community management. Get a free account audit."><meta name="twitter:image" content="https://zohawebdesign.com/zoha.jpeg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Zoha Khan | Social Media Management", "url": "https://zohawebdesign.com/", "image": "https://zohawebdesign.com/zoha.jpeg", "description": "Zoha Khan is a social media manager who turns attention into sales with strategy, Reels, content and community management. Get a free account audit.", "email": "hello@zohawebdesign.com", "areaServed": "Worldwide", "serviceType": ["Social media management", "Content strategy", "Reels and short-form video", "Community management"], "founder": {"@type": "Person", "name": "Zoha Khan", "jobTitle": "Social Media Manager"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf8f3;--bg2:#f2eee4;--fg:#111114;--mut:#6b6b76;--line:#e4dfd2;--card:#f4f0e6;--g:linear-gradient(100deg,#ff3d9a,#a855f7);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{--bg:#09090b;--bg2:#121215;--fg:#f5f3ee;--mut:#9a9aa6;--line:#26262c;--card:#111115;color-scheme:dark}
@@ -332,9 +332,47 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 @media(max-width:600px){.kk-sec{min-height:480px}.kk-l1{top:19%}.kk-l2{top:34%}.kk-l3{top:66%}.kk-l4{top:81%}.kk-item{font-size:42px}.kk-item.kk-sm{font-size:28px}.kk-l5 .kk-item{font-size:36px}.kk-copy{padding:20px 8px}.kk-copy h2{font-size:clamp(24px,7vw,56px)}}
 @media(max-height:600px) and (min-width:601px){.kk-sec{min-height:480px}.kk-copy h2{font-size:clamp(28px,5.5vw,72px)}.kk-l1{top:12%}.kk-l2{top:27%}.kk-l3{top:73%}.kk-l4{top:88%}}
 /* ─── END KINETIC ─── */
+
+/* ─── TUNNEL PRELOADER ─── */
+#pre-tunnel{position:fixed;inset:0;z-index:100;pointer-events:none}
+#pre-scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.pre-vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 34%,rgba(0,0,0,.2) 75%,rgba(0,0,0,.68) 120%);z-index:102}
+.pre-scanlines{position:fixed;inset:0;pointer-events:none;z-index:103;opacity:.12;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 3px,rgba(0,0,0,.35) 4px)}
+.pre-hud{position:fixed;z-index:105;left:3vw;right:3vw;top:25px;display:flex;justify-content:space-between;align-items:center;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.pre-brand{display:flex;align-items:center;gap:9px}
+.pre-dot{width:7px;height:7px;border-radius:50%;background:#a855f7;box-shadow:0 0 14px #a855f7}
+.pre-footer-hud{position:fixed;z-index:105;left:3vw;right:3vw;bottom:24px;display:flex;justify-content:space-between;align-items:end;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.pre-readout{position:fixed;z-index:105;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;perspective:700px;font-family:"DM Mono",monospace}
+.pre-label{font-size:8px;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:12px}
+.pre-number-wrap{position:relative;display:inline-block;transform-style:preserve-3d}
+.pre-percent{position:relative;font-family:"Archivo Black",sans-serif;font-size:clamp(58px,10vw,112px);line-height:.78;letter-spacing:-.09em;color:#fff;transform-style:preserve-3d;text-shadow:0 0 18px rgba(168,85,247,.18)}
+.pre-percent:before,.pre-percent:after{content:attr(data-value);position:absolute;inset:0;pointer-events:none;opacity:.5}
+.pre-percent:before{color:#18f1d0;transform:translateX(-3px);mix-blend-mode:screen;clip-path:inset(0 48% 0 0)}
+.pre-percent:after{color:#a855f7;transform:translateX(3px);mix-blend-mode:screen;clip-path:inset(0 0 0 52%)}
+.pre-percent span{font-size:.42em;vertical-align:top;letter-spacing:-.02em;color:#18f1d0;margin-left:5px}
+.pre-progress{height:2px;width:clamp(110px,15vw,180px);background:rgba(255,255,255,.2);margin:19px auto 0;overflow:hidden;transform:skewX(-24deg)}
+.pre-progress i{display:block;width:0;height:100%;background:#a855f7;box-shadow:0 0 14px #a855f7}
+.pre-readout:after{content:"";position:absolute;left:50%;top:50%;width:clamp(150px,24vw,270px);height:clamp(150px,24vw,270px);border:1px solid rgba(168,85,247,.16);border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);box-shadow:0 0 35px rgba(168,85,247,.08),inset 0 0 35px rgba(168,85,247,.04);z-index:-1}
+.pre-orbit{position:absolute;left:50%;top:50%;width:clamp(185px,28vw,310px);height:clamp(185px,28vw,310px);border:1px dashed rgba(255,255,255,.18);border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);z-index:-1}
+.pre-orbit:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#a855f7;box-shadow:0 0 12px #a855f7;left:50%;top:-3px}
+#reveal{clip-path:circle(0% at 50% 50%);will-change:clip-path}
+/* ─── END TUNNEL PRELOADER ─── */
 </style>
 </head>
 <body>
+
+<!-- ─── TUNNEL PRELOADER OVERLAY ─── -->
+<div id="pre-tunnel">
+  <canvas id="pre-scene"></canvas>
+  <div class="pre-vignette"></div>
+  <div class="pre-scanlines"></div>
+  <div class="pre-hud"><div class="pre-brand"><i class="pre-dot"></i> TYPE / SPACE — 001</div><div>ENTERING THE EXPERIENCE</div></div>
+  <div class="pre-readout"><div class="pre-orbit"></div><div class="pre-label">Velocity / Loading</div><div class="pre-number-wrap"><div class="pre-percent" id="pre-percent" data-value="00"><b id="pre-count">00</b><span>%</span></div></div><div class="pre-progress"><i id="pre-bar"></i></div></div>
+  <div class="pre-footer-hud"><div>DESIGN IN MOTION</div><div>PLEASE WAIT · GOOD THINGS TAKE SHAPE</div></div>
+</div>
+<!-- ─── END TUNNEL PRELOADER OVERLAY ─── -->
+
+<div id="reveal">
 
 <nav><div class="nav"><a class="logo" href="index.html">Zoha Khan</a>
 <div class="ctl"><button class="cta sm" data-audit><span>GET FREE AUDIT</span></button><button class="chip hide" id="sfx"><i></i>SFX ON</button><button class="chip" id="theme">LIGHT</button><button class="burger" id="bg" aria-label="Menu"><s></s><s></s></button></div></div></nav>
@@ -657,6 +695,8 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 
 <div id="wipe"></div><div id="pf-pop" data-lenis-prevent><div class="pp" id="pp"></div></div>
 
+</div><!-- #reveal -->
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
@@ -748,12 +788,6 @@ $('#theme').onclick=toggleTheme;$('#themeMenu').onclick=toggleTheme;
 /* marquee */
 $('#mt').innerHTML=Array(2).fill(['Instagram','TikTok','LinkedIn','YouTube Shorts','Pinterest','Content Strategy','Community','Paid Social'].map(x=>`<span>${x}</span><span class="hl">✦</span>`).join('')).join('');
 gsap.to('#mt',{xPercent:-50,duration:30,ease:'none',repeat:-1});
-
-/* ─── Page ready: start scroll, animate hero in ─── */
-lenis.start();
-playGlitter();
-gsap.from(['.ln','.hero .pill','.hero .lead','.hero .row'],{opacity:0,y:40,stagger:.1,duration:.9,ease:'power3.out'});
-gsap.from('.flip',{opacity:0,x:60,rotate:3,duration:1,ease:'power3.out',delay:.1});
 
 /* reveals + counters — advanced-anim elements excluded to avoid double-animate */
 const _advSet=new Set([...$$('.sv-card'),...$$('.tm'),...$$('.price'),...$$('.feat-visual'),...$$('.harvest-band'),...$$('.qs-wrap'),...$$('#work .card')]);
@@ -1241,5 +1275,154 @@ ScrollTrigger.refresh();
 })();
 /* ─── END KINETIC JS ─── */
 </script>
+
+<!-- ─── TUNNEL PRELOADER THREE.JS ─── -->
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+await document.fonts.ready;
+
+const canvas=document.querySelector('#pre-scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x080808);
+const camera=new THREE.PerspectiveCamera(78,innerWidth/innerHeight,.1,5000);
+camera.position.set(0,0,0);
+camera.rotation.order='YXZ';
+
+function makeTexture(kind){
+  const c=document.createElement('canvas');
+  c.width=1024;c.height=512;
+  const x=c.getContext('2d');
+  if(kind==='wall'){
+    x.fillStyle='#f5f5f2';x.fillRect(0,0,c.width,c.height);
+    x.fillStyle='#090909';
+    x.font='400 270px Impact,"Arial Black",sans-serif';
+    x.textAlign='center';x.textBaseline='middle';
+    x.lineJoin='miter';x.miterLimit=2;
+    x.strokeStyle='#090909';x.lineWidth=2;
+    x.strokeText('ZOHA KHAN',512,265);
+    x.fillText('ZOHA KHAN',512,265);
+  } else {
+    x.fillStyle='#f5f5f2';x.fillRect(0,0,c.width,c.height);
+    for(let y=0;y<512;y+=92){
+      x.fillStyle='#111';x.fillRect(0,y,1024,15);
+      x.fillStyle='#111';x.font='900 50px "Archivo Black",sans-serif';
+      x.textAlign='center';x.textBaseline='middle';
+      x.fillText(kind==='floor'?'CREATE — REPEAT — REDEFINE':'FORM FOLLOWS FEELING',512,y+52);
+      x.fillStyle='#a855f7';x.fillRect(0,y+78,1024,3);
+    }
+    for(let xx=0;xx<1024;xx+=64){x.fillStyle='rgba(0,0,0,.8)';x.fillRect(xx,0,4,512)}
+  }
+  const t=new THREE.CanvasTexture(c);
+  t.colorSpace=THREE.SRGBColorSpace;
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  if(kind==='wall')t.repeat.set(34,1);else t.repeat.set(1,12);
+  t.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+const wallL=makeTexture('wall'),wallR=makeTexture('wall'),floorT=makeTexture('floor'),ceilT=makeTexture('ceiling');
+const whiteMat=t=>new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide});
+const TW=15,TH=10,TL=2600,mid=-TL/2;
+function plane(w,h,mat,pos,rot){
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
+  m.position.set(...pos);m.rotation.set(...rot);scene.add(m);return m;
+}
+plane(TW,TL,whiteMat(floorT),[0,-TH/2,mid],[-Math.PI/2,0,0]);
+plane(TW,TL,whiteMat(ceilT),[0,TH/2,mid],[Math.PI/2,0,0]);
+plane(TL,TH,whiteMat(wallL),[-TW/2,0,mid],[0,Math.PI/2,0]);
+plane(TL,TH,whiteMat(wallR),[TW/2,0,mid],[0,-Math.PI/2,0]);
+
+const ribGeo=new THREE.EdgesGeometry(new THREE.BoxGeometry(TW,TH,.18));
+for(let z=-8;z>-TL;z-=13){
+  const rib=new THREE.LineSegments(ribGeo,new THREE.LineBasicMaterial({color:0x090909}));
+  rib.position.set(0,0,z);scene.add(rib);
+}
+const coreGroup=new THREE.Group();coreGroup.position.set(0,0,-220);
+const core=new THREE.Mesh(new THREE.OctahedronGeometry(1.05,0),new THREE.MeshBasicMaterial({color:0x16f2ce}));
+coreGroup.add(core);
+coreGroup.add(new THREE.PointLight(0x16f2ce,35,65));
+const portal=new THREE.Mesh(
+  new THREE.PlaneGeometry(1,1),
+  new THREE.MeshBasicMaterial({color:0x16f2ce,side:THREE.DoubleSide,transparent:true,opacity:0,depthWrite:false})
+);
+portal.position.z=-218;portal.scale.set(0.1,0.1,1);scene.add(portal);
+
+const clock=new THREE.Clock();
+let running=true;
+(function tick(){
+  if(!running)return;
+  const dt=Math.min(clock.getDelta(),.04);
+  camera.position.z-=dt*34;
+  if(camera.position.z<-1200)camera.position.z=0;
+  camera.position.x=Math.sin(clock.elapsedTime*.35)*.12;
+  camera.position.y=Math.cos(clock.elapsedTime*.28)*.09;
+  camera.rotation.z=Math.sin(clock.elapsedTime*.22)*.004;
+  core.rotation.x+=dt*.45;core.rotation.y+=dt*.8;
+  [wallL,wallR].forEach(t=>t.offset.x=(t.offset.x+dt*.16)%1);
+  [floorT,ceilT].forEach(t=>t.offset.y=(t.offset.y+dt*.16)%1);
+  renderer.render(scene,camera);
+  requestAnimationFrame(tick);
+})();
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+});
+
+const countEl=document.querySelector('#pre-count'),barEl=document.querySelector('#pre-bar'),pctEl=document.querySelector('#pre-percent');
+const progress={v:0};
+gsap.to('.pre-orbit',{rotation:360,duration:5,ease:'none',repeat:-1});
+gsap.to('.pre-readout',{y:-5,duration:1.15,yoyo:true,repeat:-1,ease:'sine.inOut'});
+gsap.to('.pre-percent',{rotateX:9,rotateY:-7,skewX:-2,duration:1.15,yoyo:true,repeat:-1,ease:'sine.inOut'});
+gsap.to('.pre-percent',{textShadow:'0 0 28px rgba(168,85,247,.48)',duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut'});
+
+gsap.to(progress,{v:100,duration:5.8,ease:'power1.inOut',
+  onUpdate(){
+    const n=Math.round(progress.v);
+    const f=String(n).padStart(2,'0');
+    countEl.textContent=f;
+    pctEl.setAttribute('data-value',f);
+    gsap.set(barEl,{width:n+'%'});
+    if(n!==progress.last){
+      gsap.fromTo('.pre-number-wrap',{scale:1.14,filter:'blur(2px)'},{scale:1,filter:'blur(0px)',duration:.22,ease:'power3.out',overwrite:true});
+      progress.last=n;
+    }
+  },
+  onComplete(){
+    const exit=gsap.timeline();
+    exit.to(camera.position,{z:-205,duration:1.15,ease:'power4.in'},0);
+    exit.to(camera,{fov:108,duration:1.05,ease:'power3.in',onUpdate:()=>camera.updateProjectionMatrix()},0);
+    exit.to(portal.material,{opacity:1,duration:.28,ease:'power1.in'},.25);
+    exit.to(portal.scale,{x:1500,y:1500,duration:1.05,ease:'power4.in'},.25);
+    exit.to(coreGroup.scale,{x:0.01,y:0.01,z:0.01,duration:.45,ease:'power2.in'},.2);
+    exit.to('.pre-readout,.pre-hud,.pre-footer-hud',{autoAlpha:0,duration:.22},.18);
+    exit.to('#reveal',{clipPath:'circle(150% at 50% 50%)',duration:1.18,ease:'power4.inOut'},.3);
+    exit.call(()=>{
+      running=false;
+      document.getElementById('pre-tunnel').style.display='none';
+      const rv=document.getElementById('reveal');
+      rv.style.willChange='auto';rv.style.clipPath='none';
+      lenis.start();
+      playGlitter();
+      gsap.from(['.ln','.hero .pill','.hero .lead','.hero .row'],{opacity:0,y:40,stagger:.1,duration:.9,ease:'power3.out'});
+      gsap.from('.flip',{opacity:0,x:60,rotate:3,duration:1,ease:'power3.out',delay:.1});
+    });
+  }
+});
+
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){
+  running=false;
+  countEl.textContent='100';barEl.style.width='100%';
+  document.getElementById('pre-tunnel').style.display='none';
+  const rv=document.getElementById('reveal');
+  rv.style.clipPath='none';rv.style.willChange='auto';
+  lenis.start();playGlitter();
+}
+</script>
+<!-- ─── END TUNNEL PRELOADER THREE.JS ─── -->
 </body>
 </html>
