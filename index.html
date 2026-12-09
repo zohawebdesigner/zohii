@@ -706,6 +706,29 @@ nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;
 gsap.registerPlugin(ScrollTrigger);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
+/* ── Web Audio unlock ─────────────────────────────────────
+   Browsers block AudioContext until a user gesture (click/tap/key).
+   Playing a silent 1-sample buffer on the FIRST gesture sets the
+   page's audio-activation flag, so every AudioContext created after
+   that starts in 'running' state — hover & click sounds work
+   immediately from that point on, with no further clicks needed.  */
+(function(){
+  let done=false;
+  function unlock(){
+    if(done)return;done=true;
+    try{
+      const ctx=new(window.AudioContext||window.webkitAudioContext)();
+      const buf=ctx.createBuffer(1,1,22050);
+      const src=ctx.createBufferSource();
+      src.buffer=buf;src.connect(ctx.destination);src.start(0);
+      src.onended=()=>ctx.close();
+    }catch(e){}
+  }
+  ['click','touchend','keydown','pointerdown'].forEach(ev=>
+    document.addEventListener(ev,unlock,{once:true,passive:true,capture:true})
+  );
+})();
+
 /* ── Glitter sound (Web Audio API, no external file) ── */
 function playGlitter(){
   try{
